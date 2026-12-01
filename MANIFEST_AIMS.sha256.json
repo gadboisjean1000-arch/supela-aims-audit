@@ -1,10 +1,10 @@
 {
-  "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.0-draft",
-  "version": "0.6.0-draft",
+  "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.1-draft",
+  "version": "0.6.1-draft",
   "status": "DRAFT_CANDIDATE_UNRATIFIED",
-  "file_count": 50,
+  "file_count": 52,
   "files": {
-    ".zenodo.json": "a76dec23d22f7aab9dd3d1587f7f33db2b05794f26861cdb580eb6f19166b83b",
+    ".zenodo.json": "77fd7501364dfd68c76e41b1aa42b231505d4e9d835aad57a9454fb22eca4893",
     "AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md": "57b2910a1b44cfe61ada4f98353e5576d98102ecfd53aca22c7ee6ad8e16bada",
     "AI_IMPACT_ASSESSMENTS/AIA_TEMPLATE.md": "b305185748dd6fc42ad15d0671ee78b6338bce149d0c394540130355d30361a0",
     "AI_OBJECTIVES.json": "4df3a79bfc8adbc62fc32039cafd8d9fa835b9dee41b896ef7d0116eb21cf19c",
@@ -21,7 +21,7 @@
     "AUTHORITY_MATRIX.json": "a72ec3f861ef6da5bdc14744e596ac7d9741072d021525b7e8f432eccee46e6c",
     "AWARENESS_LOG.jsonl": "b3d4380c99219810ae7e2919a3acaa71acbdafdd0697aadc141e7e8c75ebc3e9",
     "break_02_events.jsonl": "c9da1a610598a81e816562a73cbbc2ef3c5cf3d24bd91b24f4911045fd981f0c",
-    "CITATION.cff": "59100d386100fcfde6006c70615a4700fca861c463f567641eeda0ab4157709e",
+    "CITATION.cff": "0953810612837a10bb077c8718560209bc3f60a6d5ff4fcfbf7622524b635660",
     "COMMUNICATION_PLAN.md": "dd870d3c3d63f2fe56de95c27cfe436fa945a73c6418030f9c6d9d3ae1be6da3",
     "COMPETENCE_REGISTER.json": "fe81f07a63523bcb6d82be056e1b02351f2e5e6dd02f0bd7da62caa0cabd8dbf",
     "CORRECTIVE_ACTION_LOG.jsonl": "edcbac2b03a6c441b2777604b560337b8c32a6d4cc4175e96180732a82b7f54e",
@@ -31,13 +31,13 @@
     "INTERESTED_PARTIES.json": "80cbf8927389b28ea61ac8291d013dbcc83d0f04e6bf542e4be87d8fe26ee795",
     "INTERNAL_AUDIT_PROGRAM.md": "3d3c9188489553a0cd71a0f09074d1d388c8f36f73d9e8727ade59bb7679d242",
     "ISO19011_AUDIT_CHECKLIST.md": "2d2d7d94339a8bdf9f1b79c31264c9becec34db1aee3f767d6441b9f9437d3a9",
-    "orcid_work_v3.json": "1d0399c518915af3114c066f14ce5c0cbc59146db355a69727838c1eac158fbd",
-    "README.md": "f02b840494332b1929481d4911828078816ab1f5ec6af09533f426c8b7db2446",
+    "orcid_work_v3.json": "7dd924efcfda7cd0d4c97c09b2abdb95afa837d49e8726b6c5783d86e820410e",
+    "README.md": "395e5d39f1a1bd1c5afb7a01f9d4b4048ff96061720d51a6a8a2a211141b417c",
     "rfc3161_anchor.py": "aa088f2f97f88394fcfaf2efe585da7a350c48eee5783c405218a2b399ded5f1",
     "RISK_TREATMENT.json": "10b07e5288f0b831f574064131f11fc82b76ca1122f64fd66d0d89409f9cc2c5",
     "run_break_02.py": "7c2b470a97d58f807371c0d7632fa9f74989e70acbece72ef8273e6ed3b30734",
     "run_sidecar_benchmark.py": "adff8a42ae4130fa70e88843a64f37ac19a9ea6dcfebccd204b42b8cc28795db",
-    "seal_aims_manifest.py": "7a02644dc89fb8f1394310d62932128ef61eaafec420f880409feefc10576f92",
+    "seal_aims_manifest.py": "28ca5d1644b8cae24692de321168651e2dbc19f0b9591eafe4669d739ccdc640",
     "sidecar_benchmark_report.json": "1a0d500451f758a8961654e8e15935fc7a35d249cf6374810b95887c2fa69fd5",
     "sign_governance_cli.py": "c777a333992b1ff502b88c348ce40d8fda99ba1a915f1ad29052be940ca7c9b7",
     "SoA.json": "272b1be5a2a58f72cddacc434948c2a24653cf6fd8d7b8a3302bde6c8936e2f2",
@@ -53,7 +53,9 @@
     "test_break_05_network_integrity.py": "2b1b3f3007270b477baed6b4d25537dff5b798097c6f5362e006f0ecb2b9d5dd",
     "test_rfc3161_anchor.py": "b6c606d70279ac2c4045ecb7ace64966a7dba4da71b5670e4aabf2db2dda3256",
     "test_sidecar.py": "479af90fc165948b98399f353daf8cb79f0902ff0ae8fe2c22a8c96ec0620b1d",
-    "test_sign_governance_cli.py": "e89b30efa8c04ca08de63e34a98ff0eab9d1ee9bd21223134fa811dadac7afd9"
+    "test_sign_governance_cli.py": "e89b30efa8c04ca08de63e34a98ff0eab9d1ee9bd21223134fa811dadac7afd9",
+    "test_zenodo_deposit.py": "4e5bd99b47219bad56805183647151e642360a4c78e90b58aa5476ae3aa85dd6",
+    "zenodo_deposit.py": "4263a9960d0c1c1c2d639932c0c459100ff35226b04d9890845f53625e7b6a6c"
   },
-  "bundle_sha256": "e118d6ea7cf4827ff1478900a4f6716d1a6ebf30b9bf15a59ffdacc430b84599"
+  "bundle_sha256": "4a2a8e0e03f3dd8b07d836dd7b8db0ec5753dca031b28187e34cffe994657471"
 }
