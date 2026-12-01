@@ -1,0 +1,26 @@
+{
+  "schema": "supela-rfc3161-anchor/1.0",
+  "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.0-draft",
+  "version": "0.6.0-draft",
+  "target_field": "bundle_sha256",
+  "target_sha256": "e118d6ea7cf4827ff1478900a4f6716d1a6ebf30b9bf15a59ffdacc430b84599",
+  "manifest_file_sha256": "8f3663dbbeacbfa2755f0f24ff0d623caaff0d436c723beb4e66bfeeb75bb5dd",
+  "tsa_url": "https://freetsa.org/tsr",
+  "attempted_tsa_urls": [
+    "https://freetsa.org/tsr",
+    "http://timestamp.digicert.com"
+  ],
+  "nonce": 119989388889152137,
+  "pki_status": 0,
+  "serial_number": 183565485,
+  "gen_time_utc": "20261201163637Z",
+  "imprint_hex": "e118d6ea7cf4827ff1478900a4f6716d1a6ebf30b9bf15a59ffdacc430b84599",
+  "request_file": "TIMESTAMP_RFC3161.tsq",
+  "request_sha256": "1431641c5c688da383fac1da4955f12b634304c0dc698a79595dad9c658469c5",
+  "token_file": "TIMESTAMP_RFC3161.tsr",
+  "response_sha256": "fdf5ebe29287feda4007b418e0d5c3618dc3eb70932f14db4745ef5ea1749da3",
+  "tstinfo_der_b64": "MIIBdwIBAQYEKgMEATAxMA0GCWCGSAFlAwQCAQUABCDhGNbqfPSCf/FHiQCk9nFtGm6/MLm/FaWf/azEMLhFmQIECvD8rRgPMjAyNjEyMDExNjM2MzdaAQH/AggBqkm2pY3aiaCCAROkggEPMIIBCzERMA8GA1UECgwIRnJlZSBUU0ExDDAKBgNVBAsMA1RTQTF2MHQGA1UEDQxtVGhpcyBjZXJ0aWZpY2F0ZSBkaWdpdGFsbHkgc2lnbnMgZG9jdW1lbnRzIGFuZCB0aW1lIHN0YW1wIHJlcXVlc3RzIG1hZGUgdXNpbmcgdGhlIGZyZWV0c2Eub3JnIG9ubGluZSBzZXJ2aWNlczEYMBYGA1UEAwwPd3d3LmZyZWV0c2Eub3JnMSQwIgYJKoZIhvcNAQkBFhVidXNpbGV6YXNAbWFpbGJveC5vcmcxEjAQBgNVBAcMCVd1ZXJ6YnVyZzELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybg==",
+  "cms_signature_verified": false,
+  "verification_scope": "RFC3161_IMPRINT_AND_NONCE_VERIFIED_CMS_CHAIN_OFFLINE_UNCHECKED",
+  "anchored_at_utc": "2026-12-01T16:36:34Z"
+}

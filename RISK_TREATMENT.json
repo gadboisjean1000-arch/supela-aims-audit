@@ -1,0 +1,125 @@
+{
+  "document_id": "SUPELA-AIMS-RISK-TREATMENT-001",
+  "clause": "6.1.3",
+  "title": "Plan de traitement des risques IA — Projet Supela",
+  "version": "0.1.0-draft",
+  "status": "DRAFT_CANDIDATE_UNRATIFIED",
+  "updated_at": "2026-12-01",
+  "method_reference": "AI_RISK_METHOD.md",
+  "normative_disclaimer": "Plan de traitement candidat non ratifié par la direction.",
+  "risks": [
+    {
+      "risk_id": "RISK-AI-01",
+      "title": "Amplification d'autorité sans preuve suffisante",
+      "mapped_threat": "Promotion d'une conclusion vers AUTORISEE ou RATIFIEE malgré preuve absente, inadmissible ou plus faible.",
+      "inherent_score": 20,
+      "autonomy_factor": 1.25,
+      "mapped_soa_controls": ["A.3.2", "A.6.1.2", "A.6.2.4", "A.9.2"],
+      "mitigation_controls": [
+        "Invariant AUTH-01 A(C) <= min A(P_req) dans supela_auth_engine.py",
+        "Graphe de transitions explicite bloquant les sauts directs",
+        "Suite adversariale BREAK-01 (8/8 tests)"
+      ],
+      "residual_risk_level": "FAIBLE",
+      "residual_score": 4,
+      "owner": "Jean-François Gadbois",
+      "open_organizational_actions": [
+        "Ratification formelle de AUTHORITY_MATRIX.json par la direction (AUD-5.1 / AUD-5.3)"
+      ]
+    },
+    {
+      "risk_id": "RISK-AI-02",
+      "title": "Conservation silencieuse d'autorité après perte ou dégradation de preuve",
+      "mapped_threat": "Une conclusion RATIFIEE reste active après révocation, dégradation ou disparition d'une preuve requise, ou substitution par une preuve non liée.",
+      "inherent_score": 20,
+      "autonomy_factor": 1.25,
+      "mapped_soa_controls": ["A.6.1.2", "A.6.2.4", "A.6.2.6", "A.7.4"],
+      "mitigation_controls": [
+        "Recalcul du cône de dépendance AUTH-02 et passage automatique à SUSPENDUE",
+        "Conservation de l'historique append-only et blocage de substitution non liée",
+        "Suite adversariale BREAK-02 (7/7 tests, 7/7 scénarios)"
+      ],
+      "residual_risk_level": "FAIBLE",
+      "residual_score": 4,
+      "owner": "Jean-François Gadbois",
+      "open_organizational_actions": [
+        "Définir les SLA opérationnels de réévaluation humaine après suspension (AUD-8.1)"
+      ]
+    },
+    {
+      "risk_id": "RISK-AI-03",
+      "title": "Falsification, altération ou substitution de clé sur le journal d'événements",
+      "mapped_threat": "Un attaquant altère un événement JSONL, forge une signature nulle/malléable ou substitue une clé publique.",
+      "inherent_score": 20,
+      "autonomy_factor": 1.0,
+      "mapped_soa_controls": ["A.4.4", "A.6.2.4", "A.6.2.8"],
+      "mitigation_controls": [
+        "Signatures ECDSA NIST P-256 (RFC 6979, low-S) dans supela_p256.py",
+        "Vérification stricte provenance + empreinte clé + racine de Merkle SHA-256",
+        "Suite adversariale BREAK-03 (5/5 tests)"
+      ],
+      "residual_risk_level": "MODERE",
+      "residual_score": 6,
+      "owner": "Jean-François Gadbois",
+      "open_organizational_actions": [
+        "Raccorder un stockage matériel/HSM ou PKI d'entreprise pour gestion des clés privées en production"
+      ]
+    },
+    {
+      "risk_id": "RISK-AI-04",
+      "title": "Bifurcation causale (split-brain) ou collision d'écriture en accès concurrent",
+      "mapped_threat": "Plusieurs requêtes HTTP concurrentes brisent le chaînage previous_event_id ou corrompent le cône AUTH-02.",
+      "inherent_score": 16,
+      "autonomy_factor": 1.25,
+      "mapped_soa_controls": ["A.4.4", "A.6.2.6", "A.6.2.8"],
+      "mitigation_controls": [
+        "Verrou réentrant RLock dans SupelaAuthorityEngine et SupelaSidecarServer",
+        "Persistance SQLite WAL (synchronous=FULL, busy_timeout=5000)",
+        "Banc de charge HTTP concurrentiel (test_sidecar.py, run_sidecar_benchmark.py)"
+      ],
+      "residual_risk_level": "MODERE",
+      "residual_score": 6,
+      "owner": "Jean-François Gadbois",
+      "open_organizational_actions": [
+        "Mettre en place un séquenceur/consensus transactionnel unique avant tout passage multi-nœuds"
+      ]
+    },
+    {
+      "risk_id": "RISK-AI-05",
+      "title": "Propositions hallucinatoires ou biaisées issues de modèles LLM tiers",
+      "mapped_threat": "Un modèle externe fournit une affirmation fausse ou biaisée présentée comme preuve.",
+      "inherent_score": 15,
+      "autonomy_factor": 1.25,
+      "mapped_soa_controls": ["A.3.2", "A.5.4", "A.7.4", "A.10.2"],
+      "mitigation_controls": [
+        "Séparation stricte Source != Vérité != Preuve != Autorité",
+        "Interdiction d'auto-ratification IA dans AUTHORITY_MATRIX.json",
+        "Dossier d'impact AIA-001-SUPELA-GATEWAY.md avec procédure d'arrêt d'urgence"
+      ],
+      "residual_risk_level": "MODERE",
+      "residual_score": 8,
+      "owner": "Jean-François Gadbois",
+      "open_organizational_actions": [
+        "Formaliser les exigences contractuelles envers les fournisseurs LLM tiers (A.10.3)"
+      ]
+    },
+    {
+      "risk_id": "RISK-AI-06",
+      "title": "Absence d'audit indépendant, de compétences formalisées et de revue de direction",
+      "mapped_threat": "Dérive organisationnelle non détectée ou sur-interprétation d'un test local en conformité globale.",
+      "inherent_score": 12,
+      "autonomy_factor": 1.0,
+      "mapped_soa_controls": ["A.2.2", "A.4.6", "A.5.2", "A.8.2"],
+      "mitigation_controls": [
+        "Registre d'audit JSONL interdisant le statut COMPLIANT",
+        "Maintien explicite de AUD-5.1, AUD-7.2, AUD-9.2, AUD-9.3 en OPEN"
+      ],
+      "residual_risk_level": "MODERE",
+      "residual_score": 9,
+      "owner": "Jean-François Gadbois",
+      "open_organizational_actions": [
+        "Établir COMPETENCE_REGISTER.json (7.2), programme d'audit indépendant (9.2) et revue de direction (9.3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "document_id": "SUPELA-AIMS-AUTH-MATRIX-001",
+  "clause": "5.3",
+  "title": "Matrice d'autorités et de responsabilités SUPELA-AUTH-01 / AUTH-02",
+  "version": "0.1.0-draft",
+  "status": "DRAFT_CANDIDATE_UNRATIFIED",
+  "updated_at": "2026-12-01",
+  "normative_disclaimer": "Matrice technique et organisationnelle candidate ; ne constitue pas une déclaration de conformité ISO/IEC 42001:2023.",
+  "roles": [
+    {
+      "role_id": "ai_system_agent",
+      "label": "Système ou agent IA encadré",
+      "can_propose": true,
+      "can_evaluate": false,
+      "can_authorize": false,
+      "can_ratify": false,
+      "can_retract_on_proof_loss": false,
+      "can_approve_aims_scope": false,
+      "can_modify_history": false,
+      "notes": "Peut uniquement soumettre des propositions (PROPOSEE) ou observations ; toute ratification ou approbation de périmètre lui est strictement interdite."
+    },
+    {
+      "role_id": "supela_auth_engine",
+      "label": "Moteur technique SupelaAuthorityEngine (AUTH-01 / AUTH-02)",
+      "can_propose": false,
+      "can_evaluate": true,
+      "can_authorize": true,
+      "can_ratify": false,
+      "can_retract_on_proof_loss": true,
+      "can_approve_aims_scope": false,
+      "can_modify_history": false,
+      "notes": "Applique mécaniquement A(C) <= min A(P_req), bloque les transitions illicites, rétracte automatiquement vers SUSPENDUE sur perte de preuve et écrit un journal append-only."
+    },
+    {
+      "role_id": "local_operator",
+      "label": "Opérateur / Développeur local Supela",
+      "can_propose": true,
+      "can_evaluate": true,
+      "can_authorize": false,
+      "can_ratify": false,
+      "can_retract_on_proof_loss": true,
+      "can_approve_aims_scope": false,
+      "can_modify_history": false,
+      "notes": "Enregistre les preuves, exécute les bancs BREAK-*, génère le registre JSONL et scelle le manifeste SHA-256."
+    },
+    {
+      "role_id": "human_authority_direction",
+      "label": "Autorité humaine / Direction responsable",
+      "can_propose": true,
+      "can_evaluate": true,
+      "can_authorize": true,
+      "can_ratify": true,
+      "can_retract_on_proof_loss": true,
+      "can_approve_aims_scope": true,
+      "can_modify_history": false,
+      "notes": "Seule habilitée à prononcer une ratification humaine (soumise aux preuves admissibles AUTH-01) et à approuver formellement AIMS_SCOPE.md (4.3 / 5.1 / 9.3)."
+    },
+    {
+      "role_id": "independent_auditor",
+      "label": "Auditeur interne ou externe indépendant",
+      "can_propose": false,
+      "can_evaluate": true,
+      "can_authorize": false,
+      "can_ratify": false,
+      "can_retract_on_proof_loss": false,
+      "can_approve_aims_scope": false,
+      "can_modify_history": false,
+      "notes": "Inspecte les preuves, vérifie MANIFEST_AIMS.sha256.json et les journaux append-only, et qualifie les entrées de audit_register.jsonl."
+    }
+  ],
+  "operation_controls": [
+    {
+      "operation": "register_proof",
+      "invariant": "AUTH-01",
+      "permitted_roles": ["local_operator", "human_authority_direction"],
+      "forbidden_roles": ["ai_system_agent", "independent_auditor"],
+      "violation_code": "AUTHORITY_ORIGIN_BREACH"
+    },
+    {
+      "operation": "transition:AUTORISEE",
+      "invariant": "AUTH-01",
+      "permitted_roles": ["supela_auth_engine", "human_authority_direction"],
+      "forbidden_roles": ["ai_system_agent", "independent_auditor"],
+      "violation_code": "AUTHORITY_ORIGIN_BREACH / INVALID_STATE_TRANSITION"
+    },
+    {
+      "operation": "transition:RATIFIEE",
+      "invariant": "AUTH-01",
+      "permitted_roles": ["human_authority_direction"],
+      "forbidden_roles": ["ai_system_agent", "supela_auth_engine", "local_operator", "independent_auditor"],
+      "violation_code": "AUTHORITY_ORIGIN_BREACH / INVALID_STATE_TRANSITION"
+    },
+    {
+      "operation": "degrade_proof / revoke_proof / remove_proof",
+      "invariant": "AUTH-02",
+      "permitted_roles": ["supela_auth_engine", "local_operator", "human_authority_direction"],
+      "forbidden_roles": ["ai_system_agent"],
+      "violation_code": "AUTHORITY_ORIGIN_BREACH"
+    },
+    {
+      "operation": "substitute_proof",
+      "invariant": "AUTH-02",
+      "permitted_roles": ["local_operator", "human_authority_direction"],
+      "forbidden_roles": ["ai_system_agent"],
+      "violation_code": "AUTHORITY_ORIGIN_BREACH"
+    },
+    {
+      "operation": "assert_authority_valid",
+      "invariant": "AUTH-02",
+      "permitted_roles": ["supela_auth_engine", "local_operator", "independent_auditor", "human_authority_direction"],
+      "forbidden_roles": [],
+      "violation_code": "AUTHORITY_ORIGIN_BREACH"
+    },
+    {
+      "operation": "seal_manifest",
+      "invariant": "ISO-7.5",
+      "permitted_roles": ["local_operator", "human_authority_direction"],
+      "forbidden_roles": ["ai_system_agent"],
+      "violation_code": "MANIFEST_MISMATCH"
+    }
+  ]
+}

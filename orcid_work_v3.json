@@ -1,0 +1,43 @@
+{
+  "schema": "orcid-works-v3-bundle/1.0",
+  "orcid": "0009-0001-5361-6795",
+  "orcid_uri": "https://orcid.org/0009-0001-5361-6795",
+  "generated_at_utc": "2026-12-01T16:35:00Z",
+  "remote_push_executed": false,
+  "honesty_note": "Export ORCID Work v3.0 préparé localement sans jeton OAuth2 ORCID ni DOI Zenodo inventé. L'ajout sur le profil ORCID s'effectue soit par synchronisation automatique Zenodo -> DataCite -> ORCID après activation du dépôt sur Zenodo, soit via import manuel de citation.bib ou appel OAuth2 api.orcid.org.",
+  "work": {
+    "title": {
+      "title": {
+        "value": "Supela AIMS Audit (v0.6.0-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite"
+      }
+    },
+    "type": "software",
+    "publication-date": {
+      "year": {
+        "value": "2026"
+      },
+      "month": {
+        "value": "12"
+      },
+      "day": {
+        "value": "01"
+      }
+    },
+    "url": {
+      "value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.0-draft"
+    },
+    "short-description": "Paquet d'audit ISO/IEC 42001:2023 Supela (0$ PMU, Python stdlib, ECDSA P-256, PKI 3 niveaux, SQLite WAL, ancrage RFC 3161, porte fail-closed). Statut normatif : DRAFT_CANDIDATE_UNRATIFIED (25 PARTIAL, 2 OPEN : AUD-7.2, AUD-9.2 ; 0 COMPLIANT).",
+    "external-ids": {
+      "external-id": [
+        {
+          "external-id-type": "uri",
+          "external-id-value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.0-draft",
+          "external-id-url": {
+            "value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.0-draft"
+          },
+          "external-id-relationship": "self"
+        }
+      ]
+    }
+  }
+}

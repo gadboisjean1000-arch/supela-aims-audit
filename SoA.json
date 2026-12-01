@@ -1,0 +1,192 @@
+{
+  "document_id": "SUPELA-AIMS-SOA-001",
+  "clause": "6.1.3",
+  "title": "Déclaration d'Applicabilité (Statement of Applicability) — Référence Annexe A ISO/IEC 42001:2023",
+  "version": "0.1.0-draft",
+  "status": "DRAFT_CANDIDATE_UNRATIFIED",
+  "updated_at": "2026-12-01",
+  "target_industry": "Passerelle d'agents IA / Gouvernance technique",
+  "normative_disclaimer": "Brouillon candidat non ratifié par la direction. Les statuts techniques reflètent l'état local réel sans revendication de certification ISO/IEC 42001:2023.",
+  "controls": [
+    {
+      "control_id": "A.2.2",
+      "domain": "A.2 Politiques relatives à l'IA",
+      "title": "Politique relative à l'IA",
+      "applicable": true,
+      "justification": "Une politique IA approuvée par la direction est requise pour encadrer la passerelle d'agents IA.",
+      "implementation_reference": "AIMS_SCOPE.md, AIMS_CONTEXT.md (AI_POLICY.md formelle encore à approuver)",
+      "implementation_status": "PLANNED"
+    },
+    {
+      "control_id": "A.2.4",
+      "domain": "A.2 Politiques relatives à l'IA",
+      "title": "Revue de la politique relative à l'IA",
+      "applicable": true,
+      "justification": "La politique doit être révisée périodiquement ou lors de changements de périmètre.",
+      "implementation_reference": "AIMS_SCOPE.md section 8.1",
+      "implementation_status": "PLANNED"
+    },
+    {
+      "control_id": "A.3.2",
+      "domain": "A.3 Organisation interne",
+      "title": "Rôles et responsabilités relatifs à l'IA",
+      "applicable": true,
+      "justification": "Séparation stricte entre agents IA, moteur technique, opérateurs et autorité humaine de ratification.",
+      "implementation_reference": "AUTHORITY_MATRIX.json, supela_auth_engine.py",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.3.3",
+      "domain": "A.3 Organisation interne",
+      "title": "Signalement des préoccupations",
+      "applicable": true,
+      "justification": "Les violations AUTH-01/AUTH-02/ECDSA doivent remonter sans effacement.",
+      "implementation_reference": "supela_auth_engine.py (AUTHORITY_ORIGIN_BREACH, CryptographicIntegrityError)",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.4.2",
+      "domain": "A.4 Ressources pour les systèmes d'IA",
+      "title": "Documentation des ressources",
+      "applicable": true,
+      "justification": "Inventaire des ressources locales 0$ PMU (stdlib Python, SQLite WAL) nécessaire à la reproductibilité.",
+      "implementation_reference": "AIMS_SCOPE.md section 6, seal_aims_manifest.py",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.4.4",
+      "domain": "A.4 Ressources pour les systèmes d'IA",
+      "title": "Ressources en outillage",
+      "applicable": true,
+      "justification": "Outils cryptographiques (supela_p256.py), bancs adversariaux et sidecar HTTP tracés et scellés.",
+      "implementation_reference": "supela_p256.py, supela_sidecar.py, MANIFEST_AIMS.sha256.json",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.4.6",
+      "domain": "A.4 Ressources pour les systèmes d'IA",
+      "title": "Ressources humaines",
+      "applicable": true,
+      "justification": "Les compétences des opérateurs et auditeurs doivent être formalisées.",
+      "implementation_reference": "AUD-7.2 (COMPETENCE_REGISTER.json non encore établi)",
+      "implementation_status": "PLANNED"
+    },
+    {
+      "control_id": "A.5.2",
+      "domain": "A.5 Évaluation des impacts des systèmes d'IA",
+      "title": "Processus d'évaluation des impacts des systèmes d'IA",
+      "applicable": true,
+      "justification": "La passerelle d'agents IA arbitre des autorisations d'exécution affectant des systèmes et utilisateurs.",
+      "implementation_reference": "AI_IMPACT_ASSESSMENTS/AIA_TEMPLATE.md",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.5.3",
+      "domain": "A.5 Évaluation des impacts des systèmes d'IA",
+      "title": "Documentation des évaluations d'impacts",
+      "applicable": true,
+      "justification": "Chaque déploiement de passerelle doit disposer d'un dossier d'impact daté et révisable.",
+      "implementation_reference": "AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.5.4",
+      "domain": "A.5 Évaluation des impacts des systèmes d'IA",
+      "title": "Évaluation des impacts sur les individus et groupes",
+      "applicable": true,
+      "justification": "Analyser les conséquences des faux positifs/négatifs de blocage ou de dérive probante sur les personnes affectées.",
+      "implementation_reference": "AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.6.1.2",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "title": "Objectifs pour le développement responsable des systèmes d'IA",
+      "applicable": true,
+      "justification": "Exigence d'invariants vérifiables (non-amplification, rétraction dynamique, signature).",
+      "implementation_reference": "supela_auth_engine.py, test_break_01.py, test_break_02.py, test_break_03.py",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.6.2.4",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "title": "Vérification et validation du système d'IA",
+      "applicable": true,
+      "justification": "Validation continue par suites adversariales BREAK-01..03 et tests de charge concurrentiels.",
+      "implementation_reference": "test_break_01.py, test_break_02.py, test_break_03.py, test_sidecar.py, run_sidecar_benchmark.py",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.6.2.6",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "title": "Exploitation et surveillance du système d'IA",
+      "applicable": true,
+      "justification": "Recalcul AUTH-02 en continu et métrologie p50/p95/p99 du sidecar HTTP loopback.",
+      "implementation_reference": "supela_sidecar.py, sidecar_benchmark_report.json",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.6.2.8",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "title": "Enregistrement des journaux d'événements",
+      "applicable": true,
+      "justification": "Journalisation append-only chaînée par previous_event_id, signée ECDSA P-256 et persistée en SQLite WAL.",
+      "implementation_reference": "supela_auth_engine.py, supela_sidecar.py, break_02_events.jsonl",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.7.2",
+      "domain": "A.7 Données pour les systèmes d'IA",
+      "title": "Données pour l'entraînement et l'évaluation de modèles",
+      "applicable": false,
+      "justification": "Hors périmètre : Supela n'entraîne aucun modèle de fondation ni jeu de données ML dans supela_aims_audit (voir AIMS_SCOPE.md section 7).",
+      "implementation_reference": "AIMS_SCOPE.md section 7",
+      "implementation_status": "NOT_APPLICABLE"
+    },
+    {
+      "control_id": "A.7.4",
+      "domain": "A.7 Données pour les systèmes d'IA",
+      "title": "Qualité et provenance des données / preuves soumises",
+      "applicable": true,
+      "justification": "Toute preuve soumise à Supela doit porter une provenance explicite, une liaison sujet et être vérifiable.",
+      "implementation_reference": "supela_auth_engine.py (ProofRecord, bound_subjects, provenance)",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.8.2",
+      "domain": "A.8 Information pour les parties intéressées",
+      "title": "Documentation système et information des utilisateurs",
+      "applicable": true,
+      "justification": "Les limites techniques, avertissements normatifs et codes d'erreur doivent être transparents.",
+      "implementation_reference": "AIMS_SCOPE.md, AIMS_CONTEXT.md, INTERESTED_PARTIES.json",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.9.2",
+      "domain": "A.9 Utilisation des systèmes d'IA",
+      "title": "Processus d'utilisation responsable et supervision humaine",
+      "applicable": true,
+      "justification": "Une IA ne peut jamais s'auto-ratifier ; la ratification finale reste réservée à l'autorité humaine.",
+      "implementation_reference": "AUTHORITY_MATRIX.json, supela_auth_engine.py",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.10.2",
+      "domain": "A.10 Relations avec les tiers et clients",
+      "title": "Répartition des responsabilités avec les fournisseurs tiers",
+      "applicable": true,
+      "justification": "Les fournisseurs de LLM tiers sont traités comme externes non souverains dans AIMS_SCOPE.md.",
+      "implementation_reference": "AIMS_SCOPE.md section 7, INTERESTED_PARTIES.json",
+      "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.10.3",
+      "domain": "A.10 Relations avec les tiers et clients",
+      "title": "Fournisseurs et partenaires",
+      "applicable": true,
+      "justification": "Exigences contractuelles et de vérification à formaliser avant intégration de modèles tiers en production.",
+      "implementation_reference": "AIMS_CONTEXT.md section 4",
+      "implementation_status": "PLANNED"
+    }
+  ]
+}

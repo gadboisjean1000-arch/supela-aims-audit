@@ -1,0 +1,71 @@
+{
+  "document_id": "SUPELA-AIMS-PARTIES-001",
+  "clause": "4.2",
+  "title": "Registre des parties intéressées et exigences pertinentes",
+  "version": "0.1.0-draft",
+  "status": "DRAFT_CANDIDATE_UNRATIFIED",
+  "updated_at": "2026-12-01",
+  "normative_disclaimer": "Brouillon candidat non ratifié par la direction ; ne constitue pas une déclaration de conformité ISO/IEC 42001:2023.",
+  "parties": [
+    {
+      "party_id": "PARTY-DIR-01",
+      "name": "Direction / Propriétaire du projet Supela (Jean-François Gadbois)",
+      "category": "internal",
+      "relevant_requirements": [
+        "Définir et approuver le périmètre AIMS (4.3), la politique IA (5.2) et les délégations d'autorité (5.3)",
+        "Conserver l'autorité humaine finale de ratification et conduire la revue de direction (9.3)",
+        "Exiger une distinction stricte entre preuve locale exécutée, brouillon candidat et conformité ISO"
+      ],
+      "aims_interface": "AIMS_SCOPE.md, AUTHORITY_MATRIX.json, audit_register.jsonl",
+      "review_trigger": "Changement de gouvernance, revue de direction ou intégration de nouveaux composants"
+    },
+    {
+      "party_id": "PARTY-OPS-02",
+      "name": "Opérateurs et développeurs locaux Supela",
+      "category": "internal",
+      "relevant_requirements": [
+        "Maintenir l'exécution locale 0$ PMU (Python stdlib uniquement) sans altérer les dépôts scellés",
+        "Exécuter BREAK-01, BREAK-02 et la validation du registre après chaque modification",
+        "Respecter la checklist de quarantaine et SHA-256 avant toute intégration depuis Espace C"
+      ],
+      "aims_interface": "supela_auth_engine.py, test_break_01.py, test_break_02.py, seal_aims_manifest.py",
+      "review_trigger": "Modification du code moteur, des tests ou du manifeste SHA-256"
+    },
+    {
+      "party_id": "PARTY-AUD-03",
+      "name": "Auditeurs internes / externes indépendants",
+      "category": "external",
+      "relevant_requirements": [
+        "Disposer d'un périmètre falsifiable (IN-SCOPE / OUT-OF-SCOPE) et d'empreintes SHA-256 vérifiables",
+        "Pouvoir rejouer localement BREAK-01/BREAK-02 et contrôler la chaîne append-only AUTH-02",
+        "Constater les écarts ouverts (OPEN / PARTIAL) sans dissimulation ni statut COMPLIANT prématuré"
+      ],
+      "aims_interface": "audit_register.jsonl, break_02_events.jsonl, MANIFEST_AIMS.sha256.json",
+      "review_trigger": "Ouverture d'un cycle d'audit interne (9.2) ou révision des preuves attendues"
+    },
+    {
+      "party_id": "PARTY-AI-04",
+      "name": "Systèmes et agents d'IA encadrés (producteurs techniques non souverains)",
+      "category": "technical_actor",
+      "relevant_requirements": [
+        "Soumission obligatoire au contrôle fail-closed AUTH-01/AUTH-02 sans auto-ratification possible",
+        "Interdiction d'effacer ou de réécrire l'historique append-only et les événements de rétraction",
+        "Traçabilité explicite de la provenance (producer, mechanism) pour toute action émise"
+      ],
+      "aims_interface": "supela_auth_engine.py, AUTHORITY_MATRIX.json",
+      "review_trigger": "Ajout d'un nouveau producteur IA ou évolution des règles d'exclusion IA"
+    },
+    {
+      "party_id": "PARTY-USR-05",
+      "name": "Utilisateurs finaux et parties affectées indirectement",
+      "category": "external",
+      "relevant_requirements": [
+        "Protection contre les décisions conservant silencieusement une autorité dont la preuve a disparu",
+        "Transparence sur les motifs de blocage ou de suspension (AUTHORITY_ORIGIN_BREACH, AUTHORITY_RETRACTED)",
+        "Évaluation future des impacts IA (clauses 6.1.4 et 8.4 actuellement OPEN)"
+      ],
+      "aims_interface": "AIMS_SCOPE.md, audit_register.jsonl (AUD-6.1.4, AUD-8.4)",
+      "review_trigger": "Déploiement hors bac à sable local ou ouverture du processus d'évaluation d'impact"
+    }
+  ]
+}

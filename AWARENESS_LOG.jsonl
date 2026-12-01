@@ -1,0 +1,1 @@
+{"record_type": "BASELINE", "entry_id": "AWR-000", "clause": "7.3", "status": "AWAITING_HUMAN_ATTESTATIONS", "required_topics": ["AI_POLICY.md", "AIMS_SCOPE.md", "AUTHORITY_MATRIX.json", "Procédure d'arrêt d'urgence AIA-001"], "recorded_at": "2026-12-01T00:00:00Z", "human_attestations_count": 0, "note": "Journal append-only initialisé ; aucune attestation humaine simulée."}

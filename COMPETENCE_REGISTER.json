@@ -1,0 +1,33 @@
+{
+  "document_id": "SUPELA-AIMS-COMPETENCE-001",
+  "clause": "7.2",
+  "title": "Registre des compétences requises pour le AIMS Supela",
+  "version": "0.1.0-draft",
+  "status": "AWAITING_HUMAN_EVIDENCE",
+  "updated_at": "2026-12-01",
+  "normative_disclaimer": "Ce registre définit les critères de compétence requis. Aucune attestation humaine n'est encore saisie ; AUD-7.2 reste donc OPEN.",
+  "required_competencies": [
+    {
+      "role_id": "human_authority_direction",
+      "competencies": [
+        "Compréhension des exigences ISO/IEC 42001:2023 (gouvernance, risques, impacts, revue de direction)",
+        "Maîtrise des invariants Supela : séparation Source/Vérité/Preuve/Autorité et rétraction AUTH-02"
+      ]
+    },
+    {
+      "role_id": "local_operator",
+      "competencies": [
+        "Python 3 stdlib, SQLite WAL, exécution des suites BREAK-01..04 et vérification SHA-256",
+        "Gestion sécurisée des clés ECDSA P-256, certificats PKI et émission de CRL anti-rollback"
+      ]
+    },
+    {
+      "role_id": "independent_auditor",
+      "competencies": [
+        "Méthodologie d'audit de systèmes de management (ISO 19011 / ISO/IEC 42001)",
+        "Indépendance avérée vis-à-vis du développement et de la validation opérationnelle de Supela"
+      ]
+    }
+  ],
+  "evidence_records": []
+}

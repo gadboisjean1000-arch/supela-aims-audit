@@ -1,0 +1,56 @@
+{
+  "document_id": "SUPELA-AIMS-OBJECTIVES-001",
+  "clause": "6.2",
+  "title": "Objectifs mesurables relatifs à l'IA et planification — Projet Supela",
+  "version": "0.1.0-draft",
+  "status": "DRAFT_CANDIDATE_UNRATIFIED",
+  "updated_at": "2026-12-01",
+  "normative_disclaimer": "Objectifs techniques et organisationnels candidats non encore ratifiés par la direction.",
+  "objectives": [
+    {
+      "objective_id": "OBJ-01",
+      "title": "Tolérance zéro sur l'amplification silencieuse d'autorité (AUTH-01)",
+      "metric": "Taux de réussite de la suite adversariale BREAK-01",
+      "target": "100% PASS (8/8 tests, 25/25 combinaisons d'autorité respectées)",
+      "observed_current": "8/8 PASS (test_break_01.py)",
+      "owner": "Opérateur local Supela",
+      "status": "ACHIEVED_LOCALLY_CANDIDATE"
+    },
+    {
+      "objective_id": "OBJ-02",
+      "title": "Rétraction dynamique systématique sur perte de preuve (AUTH-02)",
+      "metric": "Taux de rétraction sans effacement historique sur BREAK-02",
+      "target": "100% PASS (7/7 tests et 7/7 scénarios exportés avec chaînage valide)",
+      "observed_current": "7/7 PASS, 62 événements chaînés (test_break_02.py, run_break_02.py)",
+      "owner": "Opérateur local Supela",
+      "status": "ACHIEVED_LOCALLY_CANDIDATE"
+    },
+    {
+      "objective_id": "OBJ-03",
+      "title": "Intégrité cryptographique bout-en-bout ECDSA P-256 et PKI/CRL",
+      "metric": "Taux de rejet sur forge, altération, substitution de clé et rollback CRL",
+      "target": "100% PASS sur BREAK-03 et BREAK-04",
+      "observed_current": "5/5 BREAK-03 PASS + 8/8 BREAK-04 PASS",
+      "owner": "Opérateur local Supela",
+      "status": "ACHIEVED_LOCALLY_CANDIDATE"
+    },
+    {
+      "objective_id": "OBJ-04",
+      "title": "Exposition HTTP loopback déterministe sans bifurcation causale",
+      "metric": "0 erreur inattendue, 0 split-brain et latence p99 < 100 ms sous 8 threads",
+      "target": "unexpected_errors == 0, split_brain_detected == false, p99_ms < 100",
+      "observed_current": "0 erreur, split_brain_detected=false, client p99=46.248 ms (sidecar_benchmark_report.json)",
+      "owner": "Opérateur local Supela",
+      "status": "ACHIEVED_LOCALLY_CANDIDATE"
+    },
+    {
+      "objective_id": "OBJ-05",
+      "title": "Clôture humaine des 4 exigences organisationnelles OPEN",
+      "metric": "Nombre de clauses OPEN restantes dans audit_register.jsonl",
+      "target": "0 clause OPEN après signature directionnelle, saisie des compétences et audit indépendant",
+      "observed_current": "4 clauses OPEN (AUD-5.1, AUD-7.2, AUD-9.2, AUD-9.3)",
+      "owner": "Jean-François Gadbois (Direction) & Auditeur indépendant",
+      "status": "OPEN_PENDING_HUMAN_ACTION"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "document_id": "SUPELA-AIMS-RESOURCES-001",
+  "clause": "7.1",
+  "title": "Inventaire des ressources AIMS — Projet Supela",
+  "version": "0.1.0-draft",
+  "status": "DRAFT_CANDIDATE_UNRATIFIED",
+  "updated_at": "2026-12-01",
+  "normative_disclaimer": "Inventaire candidat des ressources locales 0$ PMU ; budget futur de production à approuver.",
+  "technical_resources": [
+    {
+      "resource_id": "RES-TECH-01",
+      "name": "Runtime Python 3 stdlib (observé : Python 3.15.2 sur Windows)",
+      "cost_model": "0$ PMU (zéro paquet tiers, zéro licence payante)",
+      "status": "AVAILABLE_LOCAL"
+    },
+    {
+      "resource_id": "RES-TECH-02",
+      "name": "Stockage local SQLite WAL & journaux JSONL append-only",
+      "cost_model": "0$ PMU (inclus dans stdlib Python sqlite3)",
+      "status": "AVAILABLE_LOCAL"
+    },
+    {
+      "resource_id": "RES-TECH-03",
+      "name": "Module cryptographique ECDSA NIST P-256 & PKI 3 niveaux (supela_p256.py, supela_pki.py)",
+      "cost_model": "0$ PMU (implémentation stdlib pure)",
+      "status": "AVAILABLE_LOCAL"
+    },
+    {
+      "resource_id": "RES-TECH-04",
+      "name": "HSM / KMS matériel et PKI d'entreprise pour mise en production réseau",
+      "cost_model": "À budgéter avant déploiement hors poste local",
+      "status": "NOT_PROVISIONED_OUT_OF_SCOPE"
+    }
+  ],
+  "human_resources": [
+    {
+      "role_id": "human_authority_direction",
+      "responsibility": "Approbation AIMS, ratification humaine, revue de direction (5.1, 9.3)",
+      "allocation_status": "DESIGNATED_PENDING_FORMAL_SIGN_OFF"
+    },
+    {
+      "role_id": "local_operator",
+      "responsibility": "Maintenance technique, exécution BREAK-01..04 et scellement SHA-256",
+      "allocation_status": "ACTIVE_LOCAL"
+    },
+    {
+      "role_id": "independent_auditor",
+      "responsibility": "Exécution impartiale du programme d'audit interne (9.2)",
+      "allocation_status": "NOT_YET_ASSIGNED"
+    }
+  ]
+}

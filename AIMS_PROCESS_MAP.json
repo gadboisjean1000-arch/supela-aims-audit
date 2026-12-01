@@ -1,0 +1,70 @@
+{
+  "document_id": "SUPELA-AIMS-PROCESS-MAP-001",
+  "clause": "4.4",
+  "title": "Cartographie des processus et interactions du AIMS Supela",
+  "version": "0.1.0-draft",
+  "status": "DRAFT_CANDIDATE_UNRATIFIED",
+  "updated_at": "2026-12-01",
+  "normative_disclaimer": "Cartographie candidate non ratifiée par la direction.",
+  "processes": [
+    {
+      "process_id": "P-SCOPE",
+      "name": "Délimitation du périmètre, contexte et parties intéressées",
+      "clauses": ["4.1", "4.2", "4.3"],
+      "inputs": ["Corpus doctrinal Supela", "Séparation Espace A/B/C", "Exigences ISO/IEC 42001"],
+      "outputs": ["AIMS_SCOPE.md", "AIMS_CONTEXT.md", "INTERESTED_PARTIES.json"],
+      "feeds": ["P-RISK", "P-AUDIT"]
+    },
+    {
+      "process_id": "P-RISK",
+      "name": "Appréciation, traitement des risques et évaluation d'impacts IA",
+      "clauses": ["6.1.1", "6.1.2", "6.1.3", "6.1.4", "8.2", "8.3", "8.4"],
+      "inputs": ["AIMS_SCOPE.md", "Vecteurs adversariaux BREAK-*", "Architecture passerelle IA"],
+      "outputs": ["AI_RISK_METHOD.md", "AI_RISK_REGISTER.jsonl", "SoA.json", "RISK_TREATMENT.json", "AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md"],
+      "feeds": ["P-AUTH", "P-PKI-CRL", "P-AUDIT"]
+    },
+    {
+      "process_id": "P-AUTH",
+      "name": "Contrôle d'autorité fail-closed et rétraction dynamique",
+      "clauses": ["5.3", "6.3", "8.1"],
+      "inputs": ["Preuves liées au sujet", "Demandes de transition d'état", "AUTHORITY_MATRIX.json"],
+      "outputs": ["Décisions bornées AUTH-01", "Rétraction vers SUSPENDUE AUTH-02", "Événements signés ECDSA P-256"],
+      "implementation": "supela_auth_engine.py, supela_p256.py",
+      "feeds": ["P-SIDECAR", "P-AUDIT", "P-CORRECTIVE"]
+    },
+    {
+      "process_id": "P-PKI-CRL",
+      "name": "Authentification PKI 3 niveaux et révocation anti-rollback",
+      "clauses": ["5.3", "7.5", "8.1", "8.3"],
+      "inputs": ["Chaînes ROOT->RUNTIME->EPHEMERAL", "SignedProofEnvelope", "SignedRevocationList"],
+      "outputs": ["Validation cryptographique bout-en-bout", "Révocation automatique AUTH-02 sur CRL"],
+      "implementation": "supela_pki.py",
+      "feeds": ["P-AUTH", "P-SIDECAR"]
+    },
+    {
+      "process_id": "P-SIDECAR",
+      "name": "Exposition HTTP loopback sérialisée et persistance WAL",
+      "clauses": ["8.1", "9.1"],
+      "inputs": ["Requêtes HTTP 127.0.0.1", "Enveloppes signées", "CRL signées"],
+      "outputs": ["Journal SQLite WAL linéaire", "Racine de Merkle SHA-256", "sidecar_benchmark_report.json"],
+      "implementation": "supela_sidecar.py, run_sidecar_benchmark.py",
+      "feeds": ["P-AUDIT", "P-CORRECTIVE"]
+    },
+    {
+      "process_id": "P-AUDIT",
+      "name": "Surveillance, scellement SHA-256, audit et revue de direction",
+      "clauses": ["5.1", "7.5", "9.1", "9.2", "9.3"],
+      "inputs": ["Sorties P-SCOPE/P-RISK/P-AUTH/P-SIDECAR", "Suites BREAK-01..04"],
+      "outputs": ["audit_register.jsonl", "MANIFEST_AIMS.sha256.json", "INTERNAL_AUDIT_PROGRAM.md", "GOVERNANCE_APPROVAL_RECORD.json"],
+      "feeds": ["P-CORRECTIVE", "P-SCOPE"]
+    },
+    {
+      "process_id": "P-CORRECTIVE",
+      "name": "Traitement des non-conformités et amélioration continue",
+      "clauses": ["10.1", "10.2"],
+      "inputs": ["AUTHORITY_ORIGIN_BREACH", "CryptographicIntegrityError", "PKIValidationError", "Échecs BREAK-*"],
+      "outputs": ["CORRECTIVE_ACTION_LOG.jsonl", "Nouveaux tests adversariaux BREAK-*"],
+      "feeds": ["P-RISK", "P-AUTH", "P-AUDIT"]
+    }
+  ]
+}

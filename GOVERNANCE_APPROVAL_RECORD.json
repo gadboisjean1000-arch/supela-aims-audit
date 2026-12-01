@@ -1,0 +1,37 @@
+{
+  "document_id": "SUPELA-AIMS-APPROVAL-001",
+  "clauses": [
+    "5.1",
+    "9.3"
+  ],
+  "title": "Enregistrement d'engagement de la direction et de revue de direction",
+  "version": "0.1.0-draft",
+  "status": "HUMAN_SIGNED",
+  "normative_disclaimer": "Ce document est un support signable par l'autorité humaine. Aucune signature humaine n'a encore été apposée ; AUD-5.1 et AUD-9.3 restent donc OPEN.",
+  "human_approver": "Jean-François Gadbois",
+  "approval_scope": [
+    "AIMS_SCOPE.md",
+    "AIMS_CONTEXT.md",
+    "INTERESTED_PARTIES.json",
+    "AUTHORITY_MATRIX.json",
+    "AIMS_PROCESS_MAP.json",
+    "AI_POLICY.md",
+    "AI_RISK_METHOD.md",
+    "SoA.json",
+    "RISK_TREATMENT.json",
+    "AI_OBJECTIVES.json",
+    "AIMS_RESOURCES.json",
+    "COMMUNICATION_PLAN.md",
+    "AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md",
+    "INTERNAL_AUDIT_PROGRAM.md"
+  ],
+  "direction_review_inputs": {
+    "audit_register": "audit_register.jsonl",
+    "sidecar_benchmark": "sidecar_benchmark_report.json",
+    "corrective_actions": "CORRECTIVE_ACTION_LOG.jsonl"
+  },
+  "direction_review_minutes_ref": "PV-DIR-2026-12-01-JF-GADBOIS",
+  "human_cert_id": "HUMAN-DIR-APPROVER-01",
+  "human_signature_b64": "hUuErkRgvPjOpvCrEpOnNntL53NV43rSkaVhqFFQ6vFn9ri71Fx0EsF+l9YOyMguMDDFUKD2QBBSFuy059eLIg==",
+  "signed_at_utc": "2026-12-01T16:24:05Z"
+}

@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+title: "Supela AIMS Audit (v0.6.0-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite"
+message: "If you use this audit package, fail-closed governance engine, or ISO/IEC 42001:2023 controls in academic, institutional, or engineering work, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Gadbois"
+    given-names: "Jean-François"
+    orcid: "https://orcid.org/0009-0001-5361-6795"
+    affiliation: "Supela K Omega"
+version: "0.6.0-draft"
+date-released: "2026-12-01"
+license: "Apache-2.0"
+repository-code: "https://github.com/gadboisjean1000-arch/supela-aims-audit"
+url: "https://github.com/gadboisjean1000-arch/supela-aims-audit"
+abstract: >-
+  Isolated ISO/IEC 42001:2023 AI Management System (AIMS) audit and fail-closed
+  governance package built in 100% Python 3 stdlib (0 USD PMU). Implements
+  SUPELA-AUTH-01 (non-amplification of authority) and SUPELA-AUTH-02 (dependency
+  cone recalculation and retraction to SUSPENDUE without history erasure), pure-stdlib
+  ECDSA NIST P-256 (RFC 6979 / BIP-62 low-S), 3-tier PKI with anti-rollback CRL and
+  strict AI role exclusion on human ratification, loopback SQLite WAL sidecar,
+  RFC 3161 timestamping anchor, fail-closed network integrity gate, and adversarial
+  verification suites (BREAK-01..05). Normative status remains
+  DRAFT_CANDIDATE_UNRATIFIED (25 PARTIAL, 2 OPEN: AUD-7.2 and AUD-9.2; 0 COMPLIANT).
+keywords:
+  - "supela"
+  - "iso-iec-42001"
+  - "iso-19011"
+  - "ai-governance"
+  - "fail-closed"
+  - "ecdsa-p256"
+  - "pki"
+  - "rfc-3161"
+  - "epistemic-integrity"
+  - "audit"
+references:
+  - type: software
+    title: "Supela-K3-Omega: Formal Monolith, GDS = <D, O, A, gamma> Invariants, VR-Fractal-Omega & Executable CI Proofs"
+    authors:
+      - family-names: "Gadbois"
+        given-names: "Jean-François"
+        orcid: "https://orcid.org/0009-0001-5361-6795"
+    repository-code: "https://github.com/gadboisjean1000-arch/Supela-K3-Omega"
+    license: "Apache-2.0"
+  - type: software
+    title: "Supela Ω-ZERO · Local–Cloud–4D: Formal Fail-Closed Governance Engine, Rust Guard Kernel, OPA Rego v1 Policies & ORCID Theses Framework"
+    authors:
+      - family-names: "Gadbois"
+        given-names: "Jean-François"
+        orcid: "https://orcid.org/0009-0001-5361-6795"
+    repository-code: "https://github.com/gadboisjean1000-arch/omega-zero-4d"
+    license: "Apache-2.0"
