@@ -22,7 +22,7 @@
 ## 2. Finalité, contexte d'usage et frontière humain / IA
 
 - **Finalité :** contrôler en mode *fail-closed* si une proposition ou conclusion soumise dans un flux assisté par IA dispose des preuves admissibles suffisantes pour être `AUTORISEE` ou `RATIFIEE`, et rétracter cette autorité (`SUSPENDUE`) dès qu'une preuve fondatrice est dégradée, révoquée ou supprimée.
-- **Rôle strict de l'IA :** les agents IA peuvent soumettre des propositions (`PROPOSEE`) mais ne disposent d'aucun droit de ratification finale (`can_ratify = false` dans [AUTHORITY_MATRIX.json](file:///C:/Users/Group/.gemini/antigravity/scratch/supela_aims_audit/AUTHORITY_MATRIX.json)).
+- **Rôle strict de l'IA :** les agents IA peuvent soumettre des propositions (`PROPOSEE`) mais ne disposent d'aucun droit de ratification finale (`can_ratify = false` dans [AUTHORITY_MATRIX.json](../AUTHORITY_MATRIX.json)).
 - **Environnement actuel :** exécution locale `127.0.0.1` (Python stdlib + SQLite WAL, `0$ PMU`).
 
 ---

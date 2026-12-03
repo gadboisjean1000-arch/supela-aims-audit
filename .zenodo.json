@@ -1,10 +1,10 @@
 {
-  "title": "Supela AIMS Audit (v0.6.1-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite",
+  "title": "Supela AIMS Audit (v0.6.2-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite",
   "upload_type": "software",
   "access_right": "open",
   "license": "Apache-2.0",
-  "version": "0.6.1-draft",
-  "publication_date": "2026-12-01",
+  "version": "0.6.2-draft",
+  "publication_date": "2026-12-03",
   "creators": [
     {
       "name": "Gadbois, Jean-François",
@@ -12,7 +12,7 @@
       "orcid": "0009-0001-5361-6795"
     }
   ],
-  "description": "<p>Supela AIMS Audit (<code>v0.6.1-draft</code>) is an isolated, zero-cost (0$ PMU) Python 3 stdlib audit and fail-closed AI governance package aligned with ISO/IEC 42001:2023 and ISO 19011.</p><p><strong>Normative status:</strong> <code>DRAFT_CANDIDATE_UNRATIFIED</code> (25 PARTIAL, 2 OPEN: <code>AUD-7.2</code> competence evidence &amp; <code>AUD-9.2</code> independent internal audit; 0 CLOSED; 0 COMPLIANT). This software archive does not claim ISO certification.</p>",
+  "description": "<p>Supela AIMS Audit (<code>v0.6.2-draft</code>) is an isolated, zero-cost (0$ PMU) Python 3 stdlib audit and fail-closed AI governance package aligned with ISO/IEC 42001:2023 and ISO 19011.</p><p><strong>Normative status:</strong> <code>DRAFT_CANDIDATE_UNRATIFIED</code> (25 PARTIAL, 2 OPEN: <code>AUD-7.2</code> competence evidence &amp; <code>AUD-9.2</code> independent internal audit; 0 CLOSED; 0 COMPLIANT). This software archive does not claim ISO certification.</p>",
   "keywords": [
     "Supela",
     "ISO/IEC 42001",

@@ -8,7 +8,7 @@
   "work": {
     "title": {
       "title": {
-        "value": "Supela AIMS Audit (v0.6.1-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite"
+        "value": "Supela AIMS Audit (v0.6.2-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite"
       }
     },
     "type": "software",
@@ -24,16 +24,16 @@
       }
     },
     "url": {
-      "value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.1-draft"
+      "value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.2-draft"
     },
     "short-description": "Paquet d'audit ISO/IEC 42001:2023 Supela (0$ PMU, Python stdlib, ECDSA P-256, PKI 3 niveaux, SQLite WAL, ancrage RFC 3161, porte fail-closed). Statut normatif : DRAFT_CANDIDATE_UNRATIFIED (25 PARTIAL, 2 OPEN : AUD-7.2, AUD-9.2 ; 0 COMPLIANT).",
     "external-ids": {
       "external-id": [
         {
           "external-id-type": "uri",
-          "external-id-value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.1-draft",
+          "external-id-value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.2-draft",
           "external-id-url": {
-            "value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.1-draft"
+            "value": "https://github.com/gadboisjean1000-arch/supela-aims-audit/releases/tag/v0.6.2-draft"
           },
           "external-id-relationship": "self"
         }

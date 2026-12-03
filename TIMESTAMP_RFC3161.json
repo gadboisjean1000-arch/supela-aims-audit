@@ -1,26 +1,26 @@
 {
   "schema": "supela-rfc3161-anchor/1.0",
-  "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.1-draft",
-  "version": "0.6.1-draft",
+  "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.2-draft",
+  "version": "0.6.2-draft",
   "target_field": "bundle_sha256",
-  "target_sha256": "4a2a8e0e03f3dd8b07d836dd7b8db0ec5753dca031b28187e34cffe994657471",
-  "manifest_file_sha256": "db04d6121c2087c67b129262dd1b795e5b6224567f09eb46e392977621d305bc",
+  "target_sha256": "e624487a745cf44e3663063bb17205c8c6da47821f05e39d712c971691d85dcc",
+  "manifest_file_sha256": "7ba50eea063ae2c60f344eee5957fefd6da2743fd016fc4a57ac67ca745961fa",
   "tsa_url": "https://freetsa.org/tsr",
   "attempted_tsa_urls": [
     "https://freetsa.org/tsr",
     "http://timestamp.digicert.com"
   ],
-  "nonce": 1287489122253598825,
+  "nonce": 944377719469061979,
   "pki_status": 0,
-  "serial_number": 183572096,
-  "gen_time_utc": "20261201165407Z",
-  "imprint_hex": "4a2a8e0e03f3dd8b07d836dd7b8db0ec5753dca031b28187e34cffe994657471",
+  "serial_number": 184777347,
+  "gen_time_utc": "20261203144948Z",
+  "imprint_hex": "e624487a745cf44e3663063bb17205c8c6da47821f05e39d712c971691d85dcc",
   "request_file": "TIMESTAMP_RFC3161.tsq",
-  "request_sha256": "a2eb9ec20ce6c3f785892547f851fc2726ce8567340b31b5b71a3e08fde0b6ec",
+  "request_sha256": "f34ef0750c6ad378aef7ce3e4e1d126d6e2f3c6cd5fb9453a3378121b914a8e2",
   "token_file": "TIMESTAMP_RFC3161.tsr",
-  "response_sha256": "3ee9cac4f0b4477e3c5e8bb3a2e1317b7a9161ff9472a0a739fd68d4577d27c5",
-  "tstinfo_der_b64": "MIIBdwIBAQYEKgMEATAxMA0GCWCGSAFlAwQCAQUABCBKKo4OA/PdiwfYNt17jbDsV1PcoDGygYfjTP/plGV0cQIECvEWgBgPMjAyNjEyMDExNjU0MDdaAQH/AggR3hSJCBrwaaCCAROkggEPMIIBCzERMA8GA1UECgwIRnJlZSBUU0ExDDAKBgNVBAsMA1RTQTF2MHQGA1UEDQxtVGhpcyBjZXJ0aWZpY2F0ZSBkaWdpdGFsbHkgc2lnbnMgZG9jdW1lbnRzIGFuZCB0aW1lIHN0YW1wIHJlcXVlc3RzIG1hZGUgdXNpbmcgdGhlIGZyZWV0c2Eub3JnIG9ubGluZSBzZXJ2aWNlczEYMBYGA1UEAwwPd3d3LmZyZWV0c2Eub3JnMSQwIgYJKoZIhvcNAQkBFhVidXNpbGV6YXNAbWFpbGJveC5vcmcxEjAQBgNVBAcMCVd1ZXJ6YnVyZzELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybg==",
+  "response_sha256": "c95f9185ab5693531268b1365bc4629fbadbee4476220a3a3cd51895c96b2f8b",
+  "tstinfo_der_b64": "MIIBdwIBAQYEKgMEATAxMA0GCWCGSAFlAwQCAQUABCDmJEh6dFz0TjZjBjuxcgXIxtpHgh8F451xLJcWkdhdzAIECwN6gxgPMjAyNjEyMDMxNDQ5NDhaAQH/AggNGxqIRr83W6CCAROkggEPMIIBCzERMA8GA1UECgwIRnJlZSBUU0ExDDAKBgNVBAsMA1RTQTF2MHQGA1UEDQxtVGhpcyBjZXJ0aWZpY2F0ZSBkaWdpdGFsbHkgc2lnbnMgZG9jdW1lbnRzIGFuZCB0aW1lIHN0YW1wIHJlcXVlc3RzIG1hZGUgdXNpbmcgdGhlIGZyZWV0c2Eub3JnIG9ubGluZSBzZXJ2aWNlczEYMBYGA1UEAwwPd3d3LmZyZWV0c2Eub3JnMSQwIgYJKoZIhvcNAQkBFhVidXNpbGV6YXNAbWFpbGJveC5vcmcxEjAQBgNVBAcMCVd1ZXJ6YnVyZzELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybg==",
   "cms_signature_verified": false,
   "verification_scope": "RFC3161_IMPRINT_AND_NONCE_VERIFIED_CMS_CHAIN_OFFLINE_UNCHECKED",
-  "anchored_at_utc": "2026-12-01T16:54:05Z"
+  "anchored_at_utc": "2026-12-03T14:49:48Z"
 }

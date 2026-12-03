@@ -176,7 +176,7 @@ def apply_doi_to_files(doi: str, *, repo_dir: Path = ROOT) -> Dict[str, Any]:
                     replaced_doi = True
         if not replaced_doi:
             new_cff_lines.append(f'doi: "{valid_doi}"')
-        cff_path.write_text("\n".join(new_cff_lines) + "\n", encoding="utf-8")
+        cff_path.write_text("\n".join(new_cff_lines) + "\n", encoding="utf-8", newline="\n")
         updated.append(cff_path.name)
 
     # 2. citation.bib
@@ -192,7 +192,7 @@ def apply_doi_to_files(doi: str, *, repo_dir: Path = ROOT) -> Dict[str, Any]:
                 bib_text,
                 count=1,
             )
-        bib_path.write_text(bib_text, encoding="utf-8")
+        bib_path.write_text(bib_text, encoding="utf-8", newline="\n")
         updated.append(bib_path.name)
 
     # 3. orcid_work_v3.json
@@ -214,7 +214,11 @@ def apply_doi_to_files(doi: str, *, repo_dir: Path = ROOT) -> Dict[str, Any]:
                 break
         if not replaced:
             ext_ids.insert(0, doi_entry)
-        orcid_path.write_text(json.dumps(orcid_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        orcid_path.write_text(
+            json.dumps(orcid_data, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
         updated.append(orcid_path.name)
 
     return {"status": "DOI_APPLIED", "doi": valid_doi, "doi_url": doi_url, "updated_files": updated}

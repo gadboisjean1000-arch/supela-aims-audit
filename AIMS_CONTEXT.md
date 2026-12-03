@@ -15,7 +15,7 @@
 | **Statut** | `CANDIDAT / NON RATIFIÉ` |
 | **Auteur / Propriétaire** | Jean-François Gadbois / Projet Supela |
 | **Date d'établissement** | `2026-12-01` |
-| **Périmètre rattaché** | [AIMS_SCOPE.md](file:///C:/Users/Group/.gemini/antigravity/scratch/supela_aims_audit/AIMS_SCOPE.md) (`SUPELA-AIMS-SCOPE-001`) |
+| **Périmètre rattaché** | [AIMS_SCOPE.md](AIMS_SCOPE.md) (`SUPELA-AIMS-SCOPE-001`) |
 
 ---
 

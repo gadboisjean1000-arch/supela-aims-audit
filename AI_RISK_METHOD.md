@@ -14,7 +14,7 @@
 | **Version** | `0.1.0-draft` |
 | **Statut** | `CANDIDAT / NON RATIFIÉ` |
 | **Secteur cible prioritaire** | Passerelle d'agents IA / Gouvernance technique d'exécution |
-| **Périmètre rattaché** | [AIMS_SCOPE.md](file:///C:/Users/Group/.gemini/antigravity/scratch/supela_aims_audit/AIMS_SCOPE.md) |
+| **Périmètre rattaché** | [AIMS_SCOPE.md](AIMS_SCOPE.md) |
 
 ---
 
