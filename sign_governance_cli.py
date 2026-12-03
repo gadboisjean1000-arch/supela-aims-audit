@@ -111,8 +111,16 @@ def cmd_init_human_pki(args: argparse.Namespace) -> int:
         "human_cert_id": human_cert.cert_id,
         "cert_chain": chain_dicts,
     }
-    priv_path.write_text(json.dumps(priv_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    pub_path.write_text(json.dumps(pub_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    priv_path.write_text(
+        json.dumps(priv_bundle, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    pub_path.write_text(
+        json.dumps(pub_bundle, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
     print(
         json.dumps(
@@ -163,7 +171,11 @@ def cmd_sign_approval(args: argparse.Namespace) -> int:
     verifier = PKIVerifier(certs[0])
     verifier.verify_governance_approval(signed, certs)
 
-    approval_path.write_text(json.dumps(signed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    approval_path.write_text(
+        json.dumps(signed, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     print(
         json.dumps(
             {
@@ -240,7 +252,11 @@ def cmd_add_competence(args: argparse.Namespace) -> int:
     reg["evidence_records"] = records
     reg["status"] = "HUMAN_EVIDENCE_RECORDED"
     reg["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    reg_path.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    reg_path.write_text(
+        json.dumps(reg, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     print(json.dumps({"status": "COMPETENCE_ADDED", "entry": entry}, ensure_ascii=False, indent=2))
     return 0
 

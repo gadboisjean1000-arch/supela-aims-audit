@@ -7,7 +7,7 @@
   "title": "Enregistrement d'engagement de la direction et de revue de direction",
   "version": "0.1.0-draft",
   "status": "HUMAN_SIGNED",
-  "normative_disclaimer": "Ce document est un support signable par l'autorité humaine. Aucune signature humaine n'a encore été apposée ; AUD-5.1 et AUD-9.3 restent donc OPEN.",
+  "normative_disclaimer": "Signature locale présente (status HUMAN_SIGNED, signed_at_utc 2026-12-01T16:24:05Z, human_cert_id HUMAN-DIR-APPROVER-01, référence PV-DIR-2026-12-01-JF-GADBOIS). AUD-5.1 et AUD-9.3 restent PARTIAL : cette signature ne les clôt pas et ne vaut pas certification. L'empreinte ECDSA déjà enregistrée a été calculée sur le disclaimer précédent et ne couvre pas cette phrase ; une nouvelle signature humaine est requise. La chaîne publique PKI n'est pas dans ce dépôt.",
   "human_approver": "Jean-François Gadbois",
   "approval_scope": [
     "AIMS_SCOPE.md",

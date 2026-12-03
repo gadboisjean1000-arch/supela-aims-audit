@@ -1,4 +1,4 @@
-# Supela AIMS Audit (`v0.6.1-draft`)
+# Supela AIMS Audit (`v0.6.2-draft`)
 
 > **Statut :** `DRAFT / CANDIDAT — NON RATIFIÉ PAR LA DIRECTION`  
 > **Discipline :** `0$ PMU` (bibliothèque standard Python 3 uniquement, zéro dépendance tierce, zéro modification des dépôts scellés voisins)  
@@ -29,11 +29,13 @@ python run_break_02.py
 python run_sidecar_benchmark.py
 ```
 
+La même suite et `seal_aims_manifest.py --verify` tournent en CI (Python 3.10, 3.11, 3.12) via [.github/workflows/ci.yml](.github/workflows/ci.yml). `break_02_events.jsonl` et `sidecar_benchmark_report.json` sont des sorties de run non reproductibles : elles ne font pas partie du manifeste. L'historique des jetons RFC 3161 remplacés est dans [CHANGELOG.md](CHANGELOG.md).
+
 ---
 
 ## 3. Portes humaines & statut normatif (`25 PARTIAL`, `2 OPEN`, `0 COMPLIANT`)
 
-1. **`AUD-5.1` & `AUD-9.3` (Approbation humaine de direction — SIGNÉE) :** [GOVERNANCE_APPROVAL_RECORD.json](GOVERNANCE_APPROVAL_RECORD.json) porte la signature ECDSA P-256 de `Jean-François Gadbois` (`HUMAN-DIR-APPROVER-01`, réf. `PV-DIR-2026-12-01-JF-GADBOIS`, `signed_at_utc: 2026-12-01T16:24:05Z`) générée via [sign_governance_cli.py](sign_governance_cli.py). Les clés privées sont conservées **hors du dépôt** (jamais committées). Les clauses `AUD-5.1` et `AUD-9.3` sont au statut `PARTIAL` (la certification complète reste suspendue à l'audit indépendant).
+1. **`AUD-5.1` & `AUD-9.3` (`PARTIAL`, signature locale présente) :** [GOVERNANCE_APPROVAL_RECORD.json](GOVERNANCE_APPROVAL_RECORD.json) porte le blob ECDSA P-256 de `Jean-François Gadbois` (`HUMAN-DIR-APPROVER-01`, réf. `PV-DIR-2026-12-01-JF-GADBOIS`, `signed_at_utc: 2026-12-01T16:24:05Z`) produit via [sign_governance_cli.py](sign_governance_cli.py). Les clés privées restent **hors du dépôt**. Le disclaimer a été corrigé dans `v0.6.2-draft` ; l'empreinte existante ne couvre pas ce nouveau texte. Aucune signature n'a été refaite ici. La chaîne publique n'est pas versionnée, donc la vérification cryptographique ne se rejoue pas depuis ce clone. Les clauses restent `PARTIAL`.
 2. **`AUD-7.2` (`OPEN` — Justificatifs réels de compétence) :** [COMPETENCE_REGISTER.json](COMPETENCE_REGISTER.json) reste à `evidence_records: []` (`AWAITING_HUMAN_EVIDENCE`).
    ```powershell
    python sign_governance_cli.py add-competence --register-file COMPETENCE_REGISTER.json --role local_operator --person "Jean-François Gadbois" --credential "<titre>" --evidence-ref "<ref>"

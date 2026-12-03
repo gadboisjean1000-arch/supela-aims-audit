@@ -27,6 +27,6 @@ La présente politique encadre la conception, l'exploitation locale et la gouver
 
 ## 3. Engagements et révision
 
-- **Engagement de satisfaction des exigences applicables :** traitement priorisé des écarts recensés dans [audit_register.jsonl](file:///C:/Users/Group/.gemini/antigravity/scratch/supela_aims_audit/audit_register.jsonl).
-- **Engagement d'amélioration continue :** toute non-conformité ou faiblesse détectée donne lieu à un nouveau vecteur adversarial (`BREAK-*`) consigné dans [CORRECTIVE_ACTION_LOG.jsonl](file:///C:/Users/Group/.gemini/antigravity/scratch/supela_aims_audit/CORRECTIVE_ACTION_LOG.jsonl).
-- **Communication et revue :** cette politique doit être communiquée selon [COMMUNICATION_PLAN.md](file:///C:/Users/Group/.gemini/antigravity/scratch/supela_aims_audit/COMMUNICATION_PLAN.md) et approuvée/révisée lors de la revue de direction (`9.3`).
+- **Engagement de satisfaction des exigences applicables :** traitement priorisé des écarts recensés dans [audit_register.jsonl](audit_register.jsonl).
+- **Engagement d'amélioration continue :** toute non-conformité ou faiblesse détectée donne lieu à un nouveau vecteur adversarial (`BREAK-*`) consigné dans [CORRECTIVE_ACTION_LOG.jsonl](CORRECTIVE_ACTION_LOG.jsonl).
+- **Communication et revue :** cette politique doit être communiquée selon [COMMUNICATION_PLAN.md](COMMUNICATION_PLAN.md) et approuvée/révisée lors de la revue de direction (`9.3`).

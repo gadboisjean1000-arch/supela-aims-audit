@@ -349,7 +349,7 @@ def anchor_manifest(
             headers={
                 "Content-Type": "application/timestamp-query",
                 "Accept": "application/timestamp-reply",
-                "User-Agent": "supela-aims-audit-rfc3161/0.6.0-draft",
+                "User-Agent": "supela-aims-audit-rfc3161/0.6.2-draft",
             },
         )
         try:
@@ -405,7 +405,11 @@ def anchor_manifest(
         "verification_scope": verified_info["verification_scope"],
         "anchored_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    receipt_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    receipt_path.write_text(
+        json.dumps(receipt, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     return receipt
 
 

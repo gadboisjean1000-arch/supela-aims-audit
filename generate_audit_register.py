@@ -71,7 +71,7 @@ def build_audit_entries() -> List[Dict[str, Any]]:
     corrective_exists = (BASE_DIR / "CORRECTIVE_ACTION_LOG.jsonl").is_file()
 
     scope_obs = (
-        "AIMS_SCOPE.md rédigé localement (v0.6.0-draft, non ratifié par la direction)"
+        "AIMS_SCOPE.md rédigé localement (v0.6.2-draft, non ratifié par la direction)"
         if scope_exists
         else "AIMS_SCOPE.md absent"
     )
@@ -91,7 +91,7 @@ def build_audit_entries() -> List[Dict[str, Any]]:
         else "supela_auth_engine.py (AUTH-01/02) + AIMS_SCOPE.md section 4.2"
     )
     doc_obs = (
-        "Corpus complet (P0/P1/P2-P4), supela_p256.py, supela_pki.py, supela_sidecar.py, break_02_events.jsonl, sidecar_benchmark_report.json et audit_register.jsonl scellés dans MANIFEST_AIMS.sha256.json"
+        "Corpus versionné scellé dans MANIFEST_AIMS.sha256.json. break_02_events.jsonl et sidecar_benchmark_report.json sont des sorties de run non reproductibles, conservées hors manifeste."
         if manifest_exists
         else "Artefacts locaux présents dans supela_aims_audit"
     )
@@ -101,7 +101,7 @@ def build_audit_entries() -> List[Dict[str, Any]]:
         else "supela_auth_engine.py + test_break_01.py + test_break_02.py"
     )
     sidecar_obs = (
-        f"{events_obs} + supela_sidecar.py (/proofs/signed, /pki/crl) + sidecar_benchmark_report.json (SQLite WAL + p50/p95/p99)"
+        f"{events_obs} + supela_sidecar.py (/proofs/signed, /pki/crl) + sidecar_benchmark_report.json (run local hors manifeste, SQLite WAL + p50/p95/p99)"
         if (sidecar_exists and bench_exists)
         else events_obs
     )

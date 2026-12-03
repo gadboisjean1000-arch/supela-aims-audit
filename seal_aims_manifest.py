@@ -10,7 +10,14 @@ ROOT = Path(__file__).resolve().parent
 MANIFEST_PATH = ROOT / "MANIFEST_AIMS.sha256.json"
 INCLUDED_SUFFIXES = {".py", ".md", ".json", ".jsonl", ".cff"}
 EXCLUDED_DIRS = {"__pycache__", ".git"}
-EXCLUDED_FILENAMES = {"MANIFEST_AIMS.sha256.json", "TIMESTAMP_RFC3161.json"}
+EXCLUDED_FILENAMES = {
+    "MANIFEST_AIMS.sha256.json",
+    "TIMESTAMP_RFC3161.json",
+    # Sorties de run non reproductibles (clés éphémères, port, latences).
+    # Elles restent dans le dépôt pour les tests d'invariants, hors empreinte.
+    "sidecar_benchmark_report.json",
+    "break_02_events.jsonl",
+}
 
 
 def _sha256_file(path: Path) -> str:
@@ -41,14 +48,18 @@ def _bundle_digest(files: dict[str, str]) -> str:
 def seal() -> dict[str, object]:
     files = _collect_files()
     manifest: dict[str, object] = {
-        "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.1-draft",
-        "version": "0.6.1-draft",
+        "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.2-draft",
+        "version": "0.6.2-draft",
         "status": "DRAFT_CANDIDATE_UNRATIFIED",
         "file_count": len(files),
         "files": files,
         "bundle_sha256": _bundle_digest(files),
     }
-    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    MANIFEST_PATH.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     print(f"MANIFEST SEALED: {len(files)} files, bundle_sha256={manifest['bundle_sha256']}")
     return manifest
 

@@ -11,12 +11,12 @@
 | Champ | Valeur |
 |---|---|
 | **Identifiant** | `SUPELA-AIMS-SCOPE-001` |
-| **Version** | `0.6.0-draft` |
+| **Version** | `0.6.2-draft` |
 | **Statut** | `CANDIDAT / NON RATIFIÉ` |
 | **Auteur / Propriétaire** | Jean-François Gadbois / Projet Supela |
 | **Date d'établissement** | `2026-12-01` |
 | **Référentiel cible** | ISO/IEC 42001:2023 (Clause 4.3), en articulation avec `SUPELA-Ω-NOR-007` (DIS non ratifié), `SUPELA-AUTH-01` et `SUPELA-AUTH-02` |
-| **Emplacement local** | `C:\Users\Group\.gemini\antigravity\scratch\supela_aims_audit\AIMS_SCOPE.md` |
+| **Emplacement** | Racine de ce dépôt (`AIMS_SCOPE.md`) |
 
 ---
 
@@ -36,8 +36,8 @@ Le présent périmètre délimite l'unité d'audit locale `supela_aims_audit` et
 |---|---|---|
 | `supela_auth_engine.py`, `supela_p256.py`, `supela_pki.py` | Moteur fail-closed `SUPELA-AUTH-01`/`02` avec verrouillage `RLock`, signatures ECDSA NIST P-256 (RFC 6979, low-S), PKI 3 niveaux (`ROOT->RUNTIME->EPHEMERAL`) et CRL anti-rollback | Exécutable (Python 3 stdlib, `0$ PMU`) |
 | `test_break_01.py`, `test_break_02.py`, `test_break_03.py`, `test_break_04.py`, `test_break_05_network_integrity.py`, `run_break_02.py` | Suites adversariales `BREAK-01`..`BREAK-05` (non-amplification, rétraction dynamique, ECDSA P-256, PKI/CRL, porte d'intégrité réseau) | Exécutable localement |
-| `break_02_events.jsonl` | Journal d'événements append-only signé ECDSA P-256 généré par `run_break_02.py` | Artefact de preuve généré |
-| `supela_sidecar.py`, `audit_integrity_gate.py`, `test_sidecar.py`, `run_sidecar_benchmark.py`, `sidecar_benchmark_report.json` | Sidecar HTTP loopback (`127.0.0.1`), SQLite WAL sérialisé, routes `/proofs/signed`, `/pki/crl`, `/verify-event`, `/audit/integrity` et porte d'intégrité réseau fail-closed | Exécutable / Rapport local |
+| `break_02_events.jsonl` | Journal d'événements append-only signé ECDSA P-256 généré par `run_break_02.py` | Sortie de run, hors manifeste (clés éphémères) |
+| `supela_sidecar.py`, `audit_integrity_gate.py`, `test_sidecar.py`, `run_sidecar_benchmark.py`, `sidecar_benchmark_report.json` | Sidecar HTTP loopback (`127.0.0.1`), SQLite WAL sérialisé, routes `/proofs/signed`, `/pki/crl`, `/verify-event`, `/audit/integrity` et porte d'intégrité réseau fail-closed | Exécutable ; le rapport de banc est hors manifeste |
 | `AIMS_PROCESS_MAP.json`, `AI_POLICY.md`, `AI_RISK_METHOD.md`, `AI_RISK_REGISTER.jsonl`, `SoA.json`, `RISK_TREATMENT.json`, `AI_OBJECTIVES.json`, `AIMS_RESOURCES.json`, `COMMUNICATION_PLAN.md`, `AI_IMPACT_ASSESSMENTS/`, `CORRECTIVE_ACTION_LOG.jsonl` | Corpus documentaire et registres AIMS ISO/IEC 42001 complets (clauses `4.4`, `5.2`, `6.1.1`..`6.2`, `7.1`, `7.4`, `8.4`, `10.1`, `10.2`) | Brouillons candidats non ratifiés |
 | `GOVERNANCE_APPROVAL_RECORD.json`, `COMPETENCE_REGISTER.json`, `AWARENESS_LOG.jsonl`, `INTERNAL_AUDIT_PROGRAM.md`, `ISO19011_AUDIT_CHECKLIST.md`, `AUDIT_MANDATE_RFP_9_2.md`, `sign_governance_cli.py`, `test_sign_governance_cli.py` | Supports signables, checklist ISO 19011, CLI humaine locale (`0$ PMU`, clés privées stockées hors dépôt) et mandat d'audit indépendant (`5.1`, `7.2`, `7.3`, `9.2`, `9.3`) | En attente d'action humaine |
 | `README.md` | Point d'entrée documentaire et commandes reproductibles | Documentation locale |
@@ -47,7 +47,7 @@ Le présent périmètre délimite l'unité d'audit locale `supela_aims_audit` et
 
 ### 3.2 Interfaces de référence locales (périmètres distincts sur le même poste)
 
-Les ensembles suivants résident sur le même poste local dans `C:\Users\Group\.gemini\antigravity\scratch\` et servent de contexte technique de référence sans être fusionnés silencieusement dans `supela_aims_audit/` :
+Les ensembles suivants sont des périmètres voisins sur le poste de développement. Ils servent de contexte technique sans être fusionnés dans ce dépôt :
 
 - `supela_cto_kernel/` (`v1.12.0`) : noyau d'exécution et de preuve vérifié séparément (`run_cto_audit.py`, `verify_all_supela.py`).
 - `supela_paquet/supela/` : sonde réseau fail-closed (`CAPACITÉ ≠ PERMISSION`, `supela.py`, `supela_authority.py`), soumise à sa propre contrainte CI (`<= 100` lignes/module) et non modifiée par ce lot.
@@ -101,7 +101,7 @@ Le périmètre couvre exclusivement le cycle de vie décisionnel modélisé par 
 ## 6. Environnements et frontières techniques
 
 - **Environnement d'exécution couvert :** poste Windows local (`Python 3.15.2` observé, compatible `Python 3.10+`), bibliothèque standard uniquement (`0$ PMU`, aucune dépendance payante ni appel réseau sortant).
-- **Persistance couverte dans le lot :** fichiers locaux UTF-8 (`AIMS_SCOPE.md`, `audit_register.jsonl`, `break_02_events.jsonl`, `sidecar_benchmark_report.json`) et base SQLite locale en mode `WAL` (`supela_sidecar.py`) dans `C:\Users\Group\.gemini\antigravity\scratch\supela_aims_audit\`.
+- **Persistance couverte dans le lot scellé :** fichiers UTF-8 de sources et de registres repris par `MANIFEST_AIMS.sha256.json`, et base SQLite locale en mode `WAL` (`supela_sidecar.py`, non versionnée). `break_02_events.jsonl` et `sidecar_benchmark_report.json` sont des sorties de run non reproductibles : elles restent dans le dépôt pour contrôle d'invariants, hors manifeste.
 - **Frontière réseau :** exposition strictement bornée au loopback local `127.0.0.1` via `supela_sidecar.py` (toute adresse non loopback est refusée en fail-closed) ; les appels réseau sortants relèvent de `supela_paquet/` (hors modification dans ce lot).
 
 ---

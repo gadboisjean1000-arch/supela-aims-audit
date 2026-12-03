@@ -153,6 +153,16 @@ class TestAuditRegisterAndArtifacts(unittest.TestCase):
         self.assertTrue(MANIFEST_PATH.is_file(), "MANIFEST_AIMS.sha256.json doit exister")
         self.assertEqual(seal_aims_manifest.verify(), 0)
 
+    def test_perishable_runs_are_unsealed_and_sealed_files_are_lf(self) -> None:
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        files = manifest["files"]
+        self.assertNotIn("sidecar_benchmark_report.json", files)
+        self.assertNotIn("break_02_events.jsonl", files)
+        self.assertEqual(manifest["version"], "0.6.2-draft")
+        for rel in files:
+            blob = (BASE_DIR / rel).read_bytes()
+            self.assertNotIn(b"\r", blob, rel)
+
     def test_p1_risk_soa_and_aia_deliverables_valid(self) -> None:
         self.assertTrue(RISK_METHOD_PATH.is_file())
         self.assertIn("6.1.2", RISK_METHOD_PATH.read_text(encoding="utf-8"))

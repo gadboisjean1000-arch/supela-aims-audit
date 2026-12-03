@@ -127,7 +127,11 @@ def run_benchmark(num_threads: int = 8, workflows_per_thread: int = 3) -> Dict[s
 
 def main() -> int:
     report = run_benchmark(num_threads=8, workflows_per_thread=3)
-    REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    REPORT_PATH.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["status"] == "PASS" else 1
 

@@ -16,12 +16,13 @@ from pathlib import Path
 import sys
 from typing import Any, Dict, List, Optional, Sequence
 
+import seal_aims_manifest
 from supela_pki import P256Certificate, PKIValidationError, PKIVerifier
 
 BASE_DIR = Path(__file__).resolve().parent
-INCLUDED_SUFFIXES = {".py", ".md", ".json", ".jsonl", ".cff"}
-EXCLUDED_DIRS = {"__pycache__", ".git"}
-EXCLUDED_FILENAMES = {"MANIFEST_AIMS.sha256.json", "TIMESTAMP_RFC3161.json"}
+INCLUDED_SUFFIXES = seal_aims_manifest.INCLUDED_SUFFIXES
+EXCLUDED_DIRS = seal_aims_manifest.EXCLUDED_DIRS
+EXCLUDED_FILENAMES = seal_aims_manifest.EXCLUDED_FILENAMES
 
 
 def _sha256_file(path: Path) -> str:
