@@ -11,7 +11,7 @@
 | Champ | Valeur |
 |---|---|
 | **Identifiant** | `SUPELA-AIMS-SCOPE-001` |
-| **Version** | `0.6.2-draft` |
+| **Version** | `0.6.3-draft` |
 | **Statut** | `CANDIDAT / NON RATIFIÉ` |
 | **Auteur / Propriétaire** | Jean-François Gadbois / Projet Supela |
 | **Date d'établissement** | `2026-12-01` |
@@ -38,12 +38,12 @@ Le présent périmètre délimite l'unité d'audit locale `supela_aims_audit` et
 | `test_break_01.py`, `test_break_02.py`, `test_break_03.py`, `test_break_04.py`, `test_break_05_network_integrity.py`, `run_break_02.py` | Suites adversariales `BREAK-01`..`BREAK-05` (non-amplification, rétraction dynamique, ECDSA P-256, PKI/CRL, porte d'intégrité réseau) | Exécutable localement |
 | `break_02_events.jsonl` | Journal d'événements append-only signé ECDSA P-256 généré par `run_break_02.py` | Sortie de run, hors manifeste (clés éphémères) |
 | `supela_sidecar.py`, `audit_integrity_gate.py`, `test_sidecar.py`, `run_sidecar_benchmark.py`, `sidecar_benchmark_report.json` | Sidecar HTTP loopback (`127.0.0.1`), SQLite WAL sérialisé, routes `/proofs/signed`, `/pki/crl`, `/verify-event`, `/audit/integrity` et porte d'intégrité réseau fail-closed | Exécutable ; le rapport de banc est hors manifeste |
-| `AIMS_PROCESS_MAP.json`, `AI_POLICY.md`, `AI_RISK_METHOD.md`, `AI_RISK_REGISTER.jsonl`, `SoA.json`, `RISK_TREATMENT.json`, `AI_OBJECTIVES.json`, `AIMS_RESOURCES.json`, `COMMUNICATION_PLAN.md`, `AI_IMPACT_ASSESSMENTS/`, `CORRECTIVE_ACTION_LOG.jsonl` | Corpus documentaire et registres AIMS ISO/IEC 42001 complets (clauses `4.4`, `5.2`, `6.1.1`..`6.2`, `7.1`, `7.4`, `8.4`, `10.1`, `10.2`) | Brouillons candidats non ratifiés |
-| `GOVERNANCE_APPROVAL_RECORD.json`, `COMPETENCE_REGISTER.json`, `AWARENESS_LOG.jsonl`, `INTERNAL_AUDIT_PROGRAM.md`, `ISO19011_AUDIT_CHECKLIST.md`, `AUDIT_MANDATE_RFP_9_2.md`, `sign_governance_cli.py`, `test_sign_governance_cli.py` | Supports signables, checklist ISO 19011, CLI humaine locale (`0$ PMU`, clés privées stockées hors dépôt) et mandat d'audit indépendant (`5.1`, `7.2`, `7.3`, `9.2`, `9.3`) | En attente d'action humaine |
+| `AIMS_PROCESS_MAP.json`, `AI_POLICY.md`, `AI_RISK_METHOD.md`, `AI_RISK_REGISTER.jsonl`, `SoA.json`, `RISK_TREATMENT.json`, `AI_OBJECTIVES.json`, `AIMS_RESOURCES.json`, `COMMUNICATION_PLAN.md`, `AI_IMPACT_ASSESSMENTS/`, `CORRECTIVE_ACTION_LOG.jsonl` | Q-002 — voir quarantine/Q-002.md (FAUX) | Brouillons candidats non ratifiés |
+| `GOVERNANCE_APPROVAL_RECORD.json`, `COMPETENCE_REGISTER.json`, `AWARENESS_LOG.jsonl`, `INTERNAL_AUDIT_PROGRAM.md`, `ISO19011_AUDIT_CHECKLIST.md`, `AUDIT_MANDATE_RFP_9_2.md`, `sign_governance_cli.py`, `test_sign_governance_cli.py` | Supports signables, checklist ISO 19011:2026, CLI humaine locale (`0$ PMU`, clés privées stockées hors dépôt) et mandat d'audit indépendant (`5.1`, `7.2`, `7.3`, `9.2`, `9.3`) | [Q-006](quarantine/Q-006.md) (FAUX) |
 | `README.md` | Point d'entrée documentaire et commandes reproductibles | Documentation locale |
 | `generate_audit_register.py`, `audit_register.jsonl`, `test_audit_register.py` | Générateur, registre d'audit ISO/IEC 42001 (clauses 4.1 à 10.2) et validateur automatique | Exécutable / Artefact d'audit |
 | `AIMS_CONTEXT.md`, `INTERESTED_PARTIES.json`, `AUTHORITY_MATRIX.json` | Pièces P0 de frontière organisationnelle : contexte (`4.1`), parties intéressées (`4.2`), matrice d'autorités (`5.3`) | Brouillons candidats non ratifiés |
-| `seal_aims_manifest.py`, `MANIFEST_AIMS.sha256.json` | Scellement et vérification SHA-256 du lot complet (`bundle_sha256` et empreintes par fichier) | Exécutable / Manifeste scellé |
+| `seal_aims_manifest.py`, `MANIFEST_AIMS.sha256.json` | Scellement et vérification SHA-256 (Q-003 — voir quarantine/Q-003.md, FAUX pour « lot complet ») (`bundle_sha256` et empreintes par fichier) | Exécutable / Manifeste scellé |
 
 ### 3.2 Interfaces de référence locales (périmètres distincts sur le même poste)
 
@@ -100,9 +100,9 @@ Le périmètre couvre exclusivement le cycle de vie décisionnel modélisé par 
 
 ## 6. Environnements et frontières techniques
 
-- **Environnement d'exécution couvert :** poste Windows local (`Python 3.15.2` observé, compatible `Python 3.10+`), bibliothèque standard uniquement (`0$ PMU`, aucune dépendance payante ni appel réseau sortant).
+- **Environnement d'exécution couvert :** poste Windows local (compatible `Python 3.10+` (observation d'origine : [Q-004](quarantine/Q-004.md), NON_VERIFIABLE)), bibliothèque standard uniquement (`0$ PMU`, aucune dépendance tierce dans les importations ([Q-005](quarantine/Q-005.md), FAUX pour l'absence d'appel réseau)).
 - **Persistance couverte dans le lot scellé :** fichiers UTF-8 de sources et de registres repris par `MANIFEST_AIMS.sha256.json`, et base SQLite locale en mode `WAL` (`supela_sidecar.py`, non versionnée). `break_02_events.jsonl` et `sidecar_benchmark_report.json` sont des sorties de run non reproductibles : elles restent dans le dépôt pour contrôle d'invariants, hors manifeste.
-- **Frontière réseau :** exposition strictement bornée au loopback local `127.0.0.1` via `supela_sidecar.py` (toute adresse non loopback est refusée en fail-closed) ; les appels réseau sortants relèvent de `supela_paquet/` (hors modification dans ce lot).
+- **Frontière réseau :** exposition strictement bornée au loopback local `127.0.0.1` via `supela_sidecar.py` (toute adresse non loopback est refusée en fail-closed) ; la phrase d'origine sur `supela_paquet/` est dans [Q-005](quarantine/Q-005.md).
 
 ---
 
@@ -132,7 +132,4 @@ Le présent périmètre doit être considéré comme **non à jour** (et déclen
 
 ### 8.2 Écarts connus liés à ce périmètre (renvoi au registre `audit_register.jsonl`)
 
-La rédaction complète du corpus documentaire et technique (`AIMS_SCOPE.md` `0.4.0-draft`, pièces P0/P1/P2-P4, PKI 3 niveaux `supela_pki.py`, `BREAK-01`..`BREAK-04`, sidecar WAL `supela_sidecar.py`) place 23 clauses à `PARTIAL`. Les **4 clauses humaines/organisationnelles** suivantes demeurent strictement **`OPEN`** jusqu'à action humaine réelle et vérifiable :
-- **`AUD-5.1` (Engagement de la direction) & `AUD-9.3` (Revue de direction) :** signature humaine attendue dans `GOVERNANCE_APPROVAL_RECORD.json`.
-- **`AUD-7.2` (Compétences) :** saisie des preuves humaines de compétence et formation dans `COMPETENCE_REGISTER.json`.
-- **`AUD-9.2` (Audit interne indépendant) :** exécution et signature du programme `INTERNAL_AUDIT_PROGRAM.md` par un auditeur indépendant.
+Le paragraphe d'origine est conservé intact : [Q-001](quarantine/Q-001.md) (FAUX). Le décompte des clauses est celui de `audit_register.jsonl`, repris dans `VERIFICATION_REPORT.md`.

@@ -26,7 +26,7 @@
    python seal_aims_manifest.py --verify
    ```
    Vérifier `exit_code = 0`, le nombre exact de fichiers et `bundle_sha256`.
-2. **Ré-exécution des 5 suites de tests (`BREAK-01..04`, sidecar et registre) :**
+2. **Libellé d'origine : [Q-023](quarantine/Q-023.md) (FAUX).**
    ```powershell
    python -m unittest discover -s . -p "test_*.py" -v
    ```

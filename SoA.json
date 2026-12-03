@@ -1,7 +1,7 @@
 {
   "document_id": "SUPELA-AIMS-SOA-001",
   "clause": "6.1.3",
-  "title": "Déclaration d'Applicabilité (Statement of Applicability) — Référence Annexe A ISO/IEC 42001:2023",
+  "title": "Q-015 — voir quarantine/Q-015.md (FAUX)",
   "version": "0.1.0-draft",
   "status": "DRAFT_CANDIDATE_UNRATIFIED",
   "updated_at": "2026-12-01",
@@ -137,18 +137,18 @@
     {
       "control_id": "A.7.2",
       "domain": "A.7 Données pour les systèmes d'IA",
-      "title": "Données pour l'entraînement et l'évaluation de modèles",
-      "applicable": false,
-      "justification": "Hors périmètre : Supela n'entraîne aucun modèle de fondation ni jeu de données ML dans supela_aims_audit (voir AIMS_SCOPE.md section 7).",
+      "title": "Q-016 — voir quarantine/Q-016.md (FAUX)",
+      "applicable": null,
+      "justification": "Q-017 — voir quarantine/Q-017.md (FAUX)",
       "implementation_reference": "AIMS_SCOPE.md section 7",
-      "implementation_status": "NOT_APPLICABLE"
+      "implementation_status": "Q-017 — voir quarantine/Q-017.md (FAUX)"
     },
     {
       "control_id": "A.7.4",
       "domain": "A.7 Données pour les systèmes d'IA",
-      "title": "Qualité et provenance des données / preuves soumises",
+      "title": "Q-018 — voir quarantine/Q-018.md (FAUX)",
       "applicable": true,
-      "justification": "Toute preuve soumise à Supela doit porter une provenance explicite, une liaison sujet et être vérifiable.",
+      "justification": "Q-018 — voir quarantine/Q-018.md (FAUX)",
       "implementation_reference": "supela_auth_engine.py (ProofRecord, bound_subjects, provenance)",
       "implementation_status": "PARTIAL_CANDIDATE"
     },
@@ -164,7 +164,7 @@
     {
       "control_id": "A.9.2",
       "domain": "A.9 Utilisation des systèmes d'IA",
-      "title": "Processus d'utilisation responsable et supervision humaine",
+      "title": "Q-019 — voir quarantine/Q-019.md (FAUX)",
       "applicable": true,
       "justification": "Une IA ne peut jamais s'auto-ratifier ; la ratification finale reste réservée à l'autorité humaine.",
       "implementation_reference": "AUTHORITY_MATRIX.json, supela_auth_engine.py",
@@ -173,7 +173,7 @@
     {
       "control_id": "A.10.2",
       "domain": "A.10 Relations avec les tiers et clients",
-      "title": "Répartition des responsabilités avec les fournisseurs tiers",
+      "title": "Q-020 — voir quarantine/Q-020.md (FAUX)",
       "applicable": true,
       "justification": "Les fournisseurs de LLM tiers sont traités comme externes non souverains dans AIMS_SCOPE.md.",
       "implementation_reference": "AIMS_SCOPE.md section 7, INTERESTED_PARTIES.json",
@@ -182,7 +182,7 @@
     {
       "control_id": "A.10.3",
       "domain": "A.10 Relations avec les tiers et clients",
-      "title": "Fournisseurs et partenaires",
+      "title": "Q-021 — voir quarantine/Q-021.md (FAUX)",
       "applicable": true,
       "justification": "Exigences contractuelles et de vérification à formaliser avant intégration de modèles tiers en production.",
       "implementation_reference": "AIMS_CONTEXT.md section 4",

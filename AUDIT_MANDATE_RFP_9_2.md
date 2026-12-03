@@ -1,6 +1,6 @@
 # Demande de Mandat d'Audit Interne Indépendant — Clause 9.2 (ISO/IEC 42001:2023)
 
-> **Usage :** Modèle de courriel et cahier des charges technique prêts à transmettre à un auditeur indépendant qualifié (*ISO/IEC 42001 Lead Auditor* / ISO 19011, Québec / Canada).
+> **Usage :** Modèle de courriel et cahier des charges technique prêts à transmettre à un auditeur indépendant qualifié (*ISO/IEC 42001 Lead Auditor* / ISO 19011:2026, Québec / Canada).
 
 ---
 
@@ -10,7 +10,7 @@
 
 Bonjour,
 
-Dans le cadre de la mise en place d'un Système de Management de l'Intelligence Artificielle (SMIA / AIMS) pour une passerelle technique de contrôle d'autorité d'agents IA (**Projet Supela**), nous souhaitons mandater un **auditeur interne indépendant** qualifié (*ISO/IEC 42001 Lead Auditor*, selon les lignes directrices ISO 19011) afin de réaliser l'audit prévu à la **clause 9.2**.
+Dans le cadre de la mise en place d'un Système de Management de l'Intelligence Artificielle (SMIA / AIMS) pour une passerelle technique de contrôle d'autorité d'agents IA (**Projet Supela**), nous souhaitons mandater un **auditeur interne indépendant** qualifié (*ISO/IEC 42001 Lead Auditor*, selon les lignes directrices ISO 19011:2026) afin de réaliser l'audit prévu à la **clause 9.2**.
 
 Afin de préserver l'impartialité exigée par les référentiels d'accréditation (CCN / SCC, ANAB), nous confirmons que l'auditeur mandaté n'a participé ni à la conception du code ni à l'élaboration de la documentation, et restera distinct de l'organisme de certification tierce partie ultérieur.
 
@@ -48,28 +48,28 @@ Projet Supela
 
 ## 3. English Outreach Version (Corrected for Epistemic Accuracy)
 
-**Subject:** Request for Independent Internal Audit (ISO/IEC 42001 Clause 9.2) — Supela AIMS (`v0.5.0-draft`)
+**Subject:** Request for Independent Internal Audit (ISO/IEC 42001 Clause 9.2) — Supela AIMS ([Q-010](quarantine/Q-010.md), FAUX)
 
 Dear [Auditor Name],
 
-I am contacting you regarding an independent internal audit engagement for our AI governance framework, **Supela**, in accordance with **ISO/IEC 42001:2023 Clause 9.2 (Internal Audit)** and ISO 19011 impartiality requirements.
+I am contacting you regarding an independent internal audit engagement for our AI governance framework, **Supela**, in accordance with **ISO/IEC 42001:2023 Clause 9.2 (Internal Audit)** and ISO 19011:2026 impartiality requirements.
 
 **Project Context:**
 - **Framework:** Supela AIMS (Artificial Intelligence Management System) — technical AI agent authority gateway
-- **Current Version:** `v0.5.0-draft` (`DRAFT_CANDIDATE_UNRATIFIED`, `0$ PMU`, Python 3 stdlib)
+- **Current Version:** [Q-010](quarantine/Q-010.md) (FAUX)
 - **Technical Posture:** `AUTH-01`/`AUTH-02` fail-closed authority engine, ECDSA NIST P-256 signatures, 3-tier local PKI + anti-rollback CRL, loopback HTTP sidecar with SQLite WAL, and adversarial test suites (`BREAK-01`..`04`)
 - **Key Directory:** `supela_aims_audit/` (isolated, sealed by SHA-256 manifest)
 
 **Specific Audit Requirement:**
 - **Clause:** ISO/IEC 42001:2023 Clause 9.2 (Internal Audit)
-- **Objective:** Independent readiness & gap assessment (no ISO conformance claimed yet), and verification of the 27-clause register (`23 PARTIAL`, `4 OPEN`: `AUD-5.1`, `AUD-7.2`, `AUD-9.2`, `AUD-9.3`)
+- **Objective:** Independent readiness & gap assessment (no ISO conformance claimed yet), and verification of the 27-clause register ([Q-010](quarantine/Q-010.md), FAUX)
 - **Deliverables Sought:** Independent internal audit report with findings, non-conformities, and readiness recommendations
 
 **Prepared Materials (Ready for Review):**
 1. **Sealed audit package:** `MANIFEST_AIMS.sha256.json` with reproducible `seal_aims_manifest.py --verify`
 2. **Executable test & benchmark suites:** `BREAK-01`..`04`, HTTP sidecar concurrency/latency benchmark, and audit register checks
 3. **Governance & risk artifacts:** `AIMS_SCOPE.md`, `AI_POLICY.md`, `AI_RISK_METHOD.md`, `SoA.json`, `RISK_TREATMENT.json`, `AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md`, `INTERNAL_AUDIT_PROGRAM.md`
-4. **Epistemic transparency:** Full disclosure that `AUD-5.1`, `AUD-7.2`, `AUD-9.2`, and `AUD-9.3` remain strictly `OPEN` pending genuine human sign-off, competence records, and your independent audit.
+4. **Epistemic transparency:** [Q-010](quarantine/Q-010.md) (FAUX)
 
 I would appreciate learning about your availability, independence confirmation, audit methodology, and fee structure for this engagement.
 

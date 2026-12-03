@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.6.3-draft — 2026-12-03
+
+Vérification des affirmations normatives. Aucune signature humaine nouvelle. Aucune clause passée à `CLOSED` ou `COMPLIANT`. `AUD-7.2` et `AUD-9.2` restent `OPEN`. `AUD-5.1` et `AUD-9.3` restent `PARTIAL`.
+
+Les textes faux, non vérifiables, ou d'édition dépassée sont déplacés intacts dans `quarantine/`. Un pointeur reste à l'emplacement d'origine. Rien n'a été supprimé. Le tableau affirmation / emplacement / statut / preuve est dans `VERIFICATION_REPORT.md`.
+
+Éditions écrites dans le texte courant, ancien libellé en quarantaine :
+
+- `ISO 19011:2018`, retirée le 2026-05-27, est remplacée par `ISO 19011:2026` (`quarantine/Q-011.md`). La checklist n'a pas été réécrite pour l'édition 2026.
+- `ISO/IEC 23894` est précisé `ISO/IEC 23894:2023`.
+- `ISO/IEC 42005` est précisé `ISO/IEC 42005:2025`.
+
+Le jeton RFC 3161 de `v0.6.2-draft` sort de l'arbre courant, comme les jetons précédents. Il reste dans l'historique git. Le jeton courant est celui des fichiers `TIMESTAMP_RFC3161.*` après l'ancrage de ce lot. Il est hors manifeste. Son empreinte doit égaler le `bundle_sha256` de `MANIFEST_AIMS.sha256.json`. La série et `genTime` sont dans `TIMESTAMP_RFC3161.json`. La vérification locale contrôle l'empreinte et le nonce, pas la chaîne CMS.
+
+| Version | Commit sur `main` | Série FreeTSA | genTime | bundle_sha256 |
+|---|---|---|---|---|
+| `v0.6.2-draft` | `e4e187d0e68ac07700d3eb6c38be06612bf72a31` | `184777347` | `20261203144948Z` | `e624487a745cf44e3663063bb17205c8c6da47821f05e39d712c971691d85dcc` |
+
+Nonce `v0.6.2-draft` : `944377719469061979`. `anchored_at_utc` : `2026-12-03T14:49:48Z`.
+
 ## v0.6.2-draft — 2026-12-03
 
 Correctifs d'intégrité du lot. Aucune signature humaine nouvelle. Aucune clause passée à `CLOSED` ou `COMPLIANT`. `AUD-7.2` et `AUD-9.2` restent `OPEN`. `AUD-5.1` et `AUD-9.3` restent `PARTIAL`.

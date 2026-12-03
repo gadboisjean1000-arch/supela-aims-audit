@@ -71,14 +71,14 @@ def build_audit_entries() -> List[Dict[str, Any]]:
     corrective_exists = (BASE_DIR / "CORRECTIVE_ACTION_LOG.jsonl").is_file()
 
     scope_obs = (
-        "AIMS_SCOPE.md rédigé localement (v0.6.2-draft, non ratifié par la direction)"
+        "AIMS_SCOPE.md rédigé localement (v0.6.3-draft, non ratifié par la direction)"
         if scope_exists
         else "AIMS_SCOPE.md absent"
     )
     context_obs = (
-        "AIMS_CONTEXT.md rédigé localement (v0.1.0-draft, non ratifié) + RAPPORT_PROVENANCE_ABC.md"
+        "AIMS_CONTEXT.md rédigé localement (v0.1.0-draft, non ratifié). Q-022 — voir quarantine/Q-022.md (NON_VERIFIABLE)"
         if context_exists
-        else "RAPPORT_PROVENANCE_ABC.md et AIMS_SCOPE.md partiels"
+        else "AIMS_SCOPE.md partiel. Q-022 — voir quarantine/Q-022.md (NON_VERIFIABLE)"
     )
     parties_obs = (
         "INTERESTED_PARTIES.json rédigé localement (v0.1.0-draft, non ratifié) + AIMS_SCOPE.md"

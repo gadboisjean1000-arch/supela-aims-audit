@@ -1,4 +1,4 @@
-# Déclaration de conformité technique réduite — Supela AIMS (`v0.6.2-draft`)
+# Déclaration de conformité technique réduite — Supela AIMS (`v0.6.3-draft`)
 
 > **Statut :** `DRAFT / CANDIDAT TECHNIQUE — NON CERTIFIÉ ISO, NON RATIFIÉ COMME SYSTÈME DE MANAGEMENT`  
 > **Périmètre exact :** ce dépôt ([AIMS_SCOPE.md](AIMS_SCOPE.md))  

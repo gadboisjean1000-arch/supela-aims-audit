@@ -62,7 +62,7 @@
       "relevant_requirements": [
         "Protection contre les décisions conservant silencieusement une autorité dont la preuve a disparu",
         "Transparence sur les motifs de blocage ou de suspension (AUTHORITY_ORIGIN_BREACH, AUTHORITY_RETRACTED)",
-        "Évaluation future des impacts IA (clauses 6.1.4 et 8.4 actuellement OPEN)"
+        "Q-025 — voir quarantine/Q-025.md (FAUX)"
       ],
       "aims_interface": "AIMS_SCOPE.md, audit_register.jsonl (AUD-6.1.4, AUD-8.4)",
       "review_trigger": "Déploiement hors bac à sable local ou ouverture du processus d'évaluation d'impact"
