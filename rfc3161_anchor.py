@@ -6,6 +6,7 @@ import base64
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import secrets
 import sys
@@ -314,6 +315,21 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
         raise ValueError(f"RFC3161_REDIRECT_FORBIDDEN:{code}:{newurl}")
 
 
+def _publish_generation(items: List[Tuple[Path, bytes]]) -> None:
+    """Écrit une génération complète en fichiers temporaires, puis la publie.
+
+    Un arrêt entre deux remplacements laisse un jeu incohérent. Le rétablissement
+    est de relancer ``python rfc3161_anchor.py anchor`` : rien n'est réparé à la main.
+    """
+    staged: List[Tuple[Path, Path]] = []
+    for path, data in items:
+        temporary = path.with_name(path.name + ".tmp")
+        temporary.write_bytes(data)
+        staged.append((temporary, path))
+    for temporary, path in staged:
+        os.replace(temporary, path)
+
+
 def anchor_manifest(
     *,
     manifest_path: Path = MANIFEST_PATH,
@@ -349,7 +365,7 @@ def anchor_manifest(
             headers={
                 "Content-Type": "application/timestamp-query",
                 "Accept": "application/timestamp-reply",
-                "User-Agent": "supela-aims-audit-rfc3161/0.6.2-draft",
+                "User-Agent": f"supela-aims-audit-rfc3161/{manifest.get('version') or 'unknown'}",
             },
         )
         try:
@@ -379,8 +395,9 @@ def anchor_manifest(
     if chosen_url is None or resp_der is None or verified_info is None:
         raise RuntimeError("RFC3161_ALL_TSA_FAILED: " + "; ".join(errors))
 
-    tsq_path.write_bytes(req_der)
-    tsr_path.write_bytes(resp_der)
+    current_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if str(current_manifest.get("bundle_sha256")) != bundle_sha256:
+        raise RuntimeError("RFC3161_MANIFEST_CHANGED_DURING_ANCHOR")
 
     receipt: Dict[str, Any] = {
         "schema": "supela-rfc3161-anchor/1.0",
@@ -405,10 +422,13 @@ def anchor_manifest(
         "verification_scope": verified_info["verification_scope"],
         "anchored_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    receipt_path.write_text(
-        json.dumps(receipt, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-        newline="\n",
+    receipt_text = json.dumps(receipt, indent=2, ensure_ascii=False) + "\n"
+    _publish_generation(
+        [
+            (tsq_path, req_der),
+            (tsr_path, resp_der),
+            (receipt_path, receipt_text.encode("utf-8")),
+        ]
     )
     return receipt
 

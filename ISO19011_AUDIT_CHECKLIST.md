@@ -1,4 +1,4 @@
-# Checklist d'Audit ISO/IEC 42001 selon ISO 19011:2026 — Projet Supela
+# Checklist locale d'audit ISO/IEC 42001 — référence ISO 19011:2026, non réécrite ni vérifiée contre cette édition — Projet Supela
 
 > **Statut documentaire :** `DRAFT / CANDIDAT — EN ATTENTE D'AUDITEUR INDÉPENDANT`  
 > **Référentiels :** `ISO/IEC 42001:2023` (exigences AIMS ; édition courante, aucun amendement recensé), `ISO 19011:2026` (lignes directrices d'audit), `ISO/IEC 23894:2023` (gestion des risques IA), `ISO/IEC 42005:2025` (évaluation d'impact IA).  

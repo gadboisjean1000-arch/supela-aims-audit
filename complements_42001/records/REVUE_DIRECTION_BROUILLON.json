@@ -1,0 +1,11 @@
+{
+  "document_id": "SUPELA-AIMS-MANAGEMENT-REVIEW-DRAFT",
+  "clauses": ["9.3", "9.3.1", "9.3.2", "9.3.3"],
+  "status": "NON_TENUE",
+  "approved": false,
+  "held_at_utc": null,
+  "chair": null,
+  "inputs": [],
+  "decisions": [],
+  "note": "Revue non tenue. Le blob GOVERNANCE_APPROVAL_RECORD.json du 2026-12-01 ne remplit pas cet enregistrement et ne clôt pas AUD-9.3."
+}

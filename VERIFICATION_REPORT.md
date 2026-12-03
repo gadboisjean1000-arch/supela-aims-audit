@@ -39,10 +39,10 @@ L'empreinte du nouveau lot n'est pas recopiée ici : elle dépend de ce fichier.
 | C03 | L'annexe A a les domaines A.2 à A.10 et 38 mesures. Les 20 identifiants de `SoA.json` existent. | `SoA.json` | DEMONTRE | Catalogues publics concordants du tableau A.1. |
 | C04 | ISO/IEC 23894:2023 est l'édition publiée de la gestion des risques IA. | Checklist, après précision | DEMONTRE | Catalogue ISO, publication 2023-02-06. Ancien libellé sans année dans `quarantine/Q-011.md` et `Q-012.md`. |
 | C05 | ISO/IEC 42005:2025 est l'édition publiée de l'évaluation d'impact. | Checklist, après précision | DEMONTRE | Catalogue ISO, publication 2025-05-28. |
-| C06 | ISO/IEC 42006:2025 existe et n'est pas cité. Le lot ne se dit pas certifié par un organisme accrédité. | Dépôt entier | DEMONTRE | Recherche du numéro dans le dépôt : aucune occurrence. Catalogue ISO, publication 2025-07-07. |
-| C07 | ISO/IEC 27001 n'est pas cité. L'édition courante est 2022 avec l'amendement 1:2024. | Dépôt entier | DEMONTRE | Aucune occurrence de `27001`. Catalogue ISO. |
-| C08 | Le NIST AI RMF 1.0 n'est pas cité. C'est encore le texte publié. Une révision est annoncée, pas publiée. | Dépôt entier | DEMONTRE | Aucune occurrence de `NIST` comme référentiel de risque. Page NIST AI RMF, état au 1er décembre 2026. |
-| C09 | Le règlement (UE) 2024/1689 n'est pas cité. Son calendrier a été modifié en 2026. | Dépôt entier | DEMONTRE | Aucune occurrence de `2024/1689` ni de `AI Act`. EUR-Lex consolidé `02024R1689-20260727` et calendrier de la Commission. |
+| C06 | ISO/IEC 42006:2025 existe et n'était pas une référence du corpus. Le lot ne se dit pas certifié par un organisme accrédité. | Corpus d'exigences, hors ce rapport | DEMONTRE | Aucune occurrence hors `VERIFICATION_REPORT.md`, `CHANGELOG.md` et `quarantine/`, qui le nomment pour constater cette absence. Catalogue ISO, publication 2025-07-07. |
+| C07 | ISO/IEC 27001 n'était pas une référence du corpus. L'édition courante est 2022 avec l'amendement 1:2024. | Corpus d'exigences, hors ce rapport | DEMONTRE | Aucune occurrence de `27001` hors ce rapport et le changelog de la revue. Catalogue ISO. |
+| C08 | Le NIST AI RMF 1.0 n'était pas une référence du corpus. C'est encore le texte publié. Une révision est annoncée, pas publiée. | Corpus d'exigences, hors ce rapport | DEMONTRE | Aucune occurrence de `NIST` comme référentiel de risque hors ce rapport. Page NIST AI RMF, état au 1er décembre 2026. |
+| C09 | Le règlement (UE) 2024/1689 n'était pas une référence du corpus. Son calendrier a été modifié en 2026. | Corpus d'exigences, hors ce rapport | DEMONTRE | Aucune occurrence de `2024/1689` ni de `AI Act` hors ce rapport. EUR-Lex consolidé `02024R1689-20260727` et calendrier de la Commission. |
 | C10 | Il n'y a pas d'ISO/IEC 42002 publiée. La note du checklist, qui refuse d'en faire la norme de risque ou d'impact, est exacte. | Checklist | DEMONTRE | Catalogue SC 42 : 42001, AWI 42003, 42005, 42006. Pas de 42002. |
 | C11 | `ISO 19011:2018` était le référentiel d'audit authentique du lot. | Checklist, en-tête d'origine | FAUX | Retirée le 2026-05-27. Remplacée dans le texte courant par ISO 19011:2026. Texte d'origine : `quarantine/Q-011.md`. |
 | C12 | ISO 19011:2026 est l'édition publiée des lignes directrices d'audit. | Checklist, README, mandat, compétences, Zenodo | DEMONTRE | Catalogue ISO, publication 2026-05-27. Les libellés sans année sont dans `quarantine/Q-029.md`. |
@@ -69,10 +69,10 @@ L'empreinte du nouveau lot n'est pas recopiée ici : elle dépend de ce fichier.
 | C33 | A.10.3 s'intitule « fournisseurs et partenaires ». | `SoA.json`, A.10.3 | FAUX | Le nom publié est Suppliers. `quarantine/Q-021.md`. |
 | C34 | Le programme demande la ré-exécution de « 5 suites (`BREAK-01..04`, sidecar et registre) ». | `INTERNAL_AUDIT_PROGRAM.md` | FAUX | La parenthèse ne fait pas cinq, et elle omet BREAK-05. La commande `unittest` en dessous lance tous les `test_*.py`. `quarantine/Q-023.md`. |
 | C35 | Une release GitHub `v0.6.2-draft` existe à l'URL ORCID. | `orcid_work_v3.json` | FAUX | Tags présents : `v0.6.0-draft`, `v0.6.1-draft`. Pas de tag `v0.6.2-draft`. URL remplacée par celle du dépôt. Ancienne URL : `quarantine/Q-028.md`. Aucune release n'a été créée. |
-| C36 | Python 3.15.2 a été observé sur le poste Windows. | `AIMS_SCOPE.md`, section 6 | NON_VERIFIABLE | Cette revue tourne sous Python 3.12.3. `quarantine/Q-004.md`. |
+| C36 | Python 3.15.2 a été observé sur le poste Windows. | `AIMS_SCOPE.md`, `AIMS_RESOURCES.json`, déclaration | NON_VERIFIABLE | Cette revue tourne sous Python 3.12.3. `quarantine/Q-004.md` et `quarantine/Q-031.md`. |
 | C37 | `RAPPORT_PROVENANCE_ABC.md` est une preuve observée de AUD-4.1. | `audit_register.jsonl`, `generate_audit_register.py` | NON_VERIFIABLE | Fichier absent de ce dépôt. `quarantine/Q-022.md`. |
 | C38 | Le p99 client du banc est 46,248 ms. | `AI_OBJECTIVES.json`, OBJ-04, et `sidecar_benchmark_report.json` | NON_VERIFIABLE | Second passage, même fonction, Python 3.12.3 : p99 client 50,46 ms, p99 serveur 50,37 ms. Le rapport historique n'a pas été écrasé. `quarantine/Q-009.md`. |
-| C39 | Les scores résiduels 4, 4, 6, 6, 8 et 9 sont des mesures. | `AI_RISK_REGISTER.jsonl` | NON_VERIFIABLE | Aucun calcul de résiduel dans le dépôt. Les scores inhérents, eux, sont en C47. `quarantine/Q-027.md`. |
+| C39 | Les scores résiduels 4, 4, 6, 6, 8 et 9 sont des mesures. | `AI_RISK_REGISTER.jsonl`, `RISK_TREATMENT.json` | NON_VERIFIABLE | Aucun calcul de résiduel dans le dépôt. Les scores inhérents, eux, sont en C47. `quarantine/Q-027.md` et `quarantine/Q-038.md`. |
 | C40 | Le blob `human_signature_b64` est une signature ECDSA valide du texte actuel. | `GOVERNANCE_APPROVAL_RECORD.json` | NON_VERIFIABLE | La chaîne publique n'est pas dans le dépôt. Le disclaimer dit que l'empreinte a été calculée sur l'ancien disclaimer. Aucune nouvelle signature n'a été produite. |
 | C41 | `SUPELA-Ω-NOR-007` est un DIS non ratifié. | `AIMS_SCOPE.md`, section 1 | NON_VERIFIABLE | Document hors dépôt. |
 | C42 | La chaîne CMS du jeton RFC 3161 est authentique. | `TIMESTAMP_RFC3161.json` | NON_VERIFIABLE | Le reçu dit `cms_signature_verified: false`. Le code vérifie l'empreinte et le nonce, pas la signature du TSA. |
@@ -83,7 +83,7 @@ L'empreinte du nouveau lot n'est pas recopiée ici : elle dépend de ce fichier.
 | C47 | Score inhérent = min(25, round(P × G × F_auto)). Les six risques suivent cette formule. | `AI_RISK_METHOD.md`, `AI_RISK_REGISTER.jsonl` | DEMONTRE | Recalcul : 20, 20, 20, 15, 15, 12. Six égalités. |
 | C48 | Le code n'importe que la bibliothèque standard. | Modules `*.py` | DEMONTRE | Revue des `import`. Aucune dépendance tierce. |
 | C49 | L'implémentation est conforme au RFC 6979 bit à bit. | `supela_p256.py` | FONCTIONNEL_NON_PROUVE | `_rfc6979_generate_k` suit la construction HMAC-SHA-256. Les vecteurs d'essai de l'annexe du RFC n'ont pas été rejoués. Les tests signent et vérifient. |
-| C50 | Les signatures P-256 de ce module sont low-S. | `supela_p256.py` | DEMONTRE | `sign_digest` ramène `s` au-dessus de N/2. `verify_digest` refuse `s > N/2`. BIP-62 est un document Bitcoin : le nom est une analogie, pas une clause ISO. |
+| C50 | Les signatures P-256 de ce module sont low-S. | `supela_p256.py` | DEMONTRE | Si `s` dépasse `P256_HALF_N`, `sign_digest` le remplace par `P256_N - s`, donc `s` redescend au plus à N/2. `verify_digest` refuse `s > N/2`. BIP-62 est un document Bitcoin : le nom est une analogie, pas une clause ISO. |
 | C51 | La route `POST /proofs/revoke` existe. | `supela_sidecar.py`, `test_sidecar.py` | DEMONTRE | Le chemin est dans le serveur. `test_sidecar.py` l'appelle. Suite OK avant modification. |
 | C52 | L'ORCID `0009-0001-5361-6795` est un enregistrement public au nom de Jean François Gadbois. | `CITATION.cff`, `orcid_work_v3.json` | DEMONTRE | API publique `pub.orcid.org` : given-names « Jean François », family-name « Gadbois », credit-name « Supela ». Le dépôt écrit « Jean-François » avec un trait d'union. `remote_push_executed` est faux. Aucun DOI n'est affirmé. |
 | C53 | Un statut `PARTIAL` du registre établit que la clause ISO est satisfaite en partie. | `audit_register.jsonl` | FONCTIONNEL_NON_PROUVE | Auto-évaluation. Les textes disent déjà « non certifié ». Aucun auditeur indépendant n'a signé. `AUD-9.2` est `OPEN`. |
@@ -95,19 +95,44 @@ L'empreinte du nouveau lot n'est pas recopiée ici : elle dépend de ce fichier.
 | C59 | Les suites BREAK-01 et BREAK-02 montrent, sur leurs scénarios, le refus d'amplification et la rétraction sans effacement. | `test_break_01.py`, `test_break_02.py` | DEMONTRE | 8 et 7 tests OK avant modification. Cela ne démontre pas la conformité de l'organisme à ISO/IEC 42001 (C53). |
 | C60 | `rfc3161_anchor.py verify` contrôle l'empreinte SHA-256 et le nonce du jeton, pas la chaîne CMS. | `rfc3161_anchor.py`, reçu | DEMONTRE | Code et champ `verification_scope` du reçu `v0.6.2-draft`. Le jeton de `v0.6.3-draft` est produit après ce rapport, hors manifeste. |
 | C61 | Aucun DOI Zenodo n'est affirmé. | `CITATION.cff`, `orcid_work_v3.json` | DEMONTRE | Pas de champ DOI. La note ORCID dit qu'aucun DOI n'a été inventé et que l'envoi distant n'a pas été fait. |
-| C62 | Les mentions « ISO 19011 » sans année désignaient une édition identifiable. | README, mandat, compétences, Zenodo, titre de checklist | NON_VERIFIABLE | L'édition n'était pas écrite. Le texte courant cite ISO 19011:2026. Anciens libellés : `quarantine/Q-029.md`. |
+| C62 | Les mentions « ISO 19011 » sans année désignaient une édition identifiable. | README, mandat, compétences, Zenodo, titre de checklist | NON_VERIFIABLE | L'édition n'était pas écrite. Le texte courant cite ISO 19011:2026 sans dire que la checklist a été réécrite pour elle. Anciens libellés : `quarantine/Q-029.md`. Le titre intermédiaire « selon ISO 19011:2026 » est dans `quarantine/Q-036.md`. |
+| C63 | `RISK_TREATMENT.json` maintenait `AUD-5.1`, `AUD-7.2`, `AUD-9.2` et `AUD-9.3` en `OPEN`. | `RISK_TREATMENT.json`, RISK-AI-06 | FAUX | `AUD-5.1` et `AUD-9.3` sont `PARTIAL`. Phrase d'origine : `quarantine/Q-032.md`. |
+| C65 | Le score inhérent de RISK-AI-04 dans le plan de traitement était 16. | `RISK_TREATMENT.json` | FAUX | `min(25, round(3 × 4 × 1,25))` vaut 15, déjà le chiffre du registre. Ancien nombre : `quarantine/Q-035.md`. |
+
+## Compléments ajoutés
+
+Tous sont des brouillons à compléter par Jean. Aucun n'est approuvé. Aucun ne passe une clause à `CLOSED` ou `COMPLIANT`. Le détail est dans [complements_42001/README.md](complements_42001/README.md).
+
+| Pièce | Rôle |
+|---|---|
+| `SoA.json` | Les 18 mesures manquantes de l'annexe A sont ajoutées avec `applicability_decision: NON_TRANCHEE`. Le fichier porte maintenant les 38 identifiants. Ce n'est pas une déclaration approuvée : les motifs d'exclusion restent à écrire. L'ancien décompte « 20 contrôles » est dans `quarantine/Q-034.md`. |
+| `complements_42001/ANNEXE_A_CARTOGRAPHIE.md` | Table des 38 noms publiés et renvoi vers la ligne SoA. |
+| `complements_42001/CARTOGRAPHIE_CLAUSES.md` | Sous-clauses 7.5.1 à 7.5.3, 9.2.1, 9.2.2, 9.3.1 à 9.3.3, sans statut de conformité. |
+| `complements_42001/MODELE_APPRECIATION_RISQUE.md` | Fiche vide pour 6.1.2 et 8.2. ISO/IEC 23894:2023 est citée comme guide, pas comme conformité. |
+| `complements_42001/MODELE_EVALUATION_IMPACT.md` | Fiche vide pour 6.1.4, 8.4 et A.5.5. ISO/IEC 42005:2025 est citée comme guide, pas comme conformité. |
+| `complements_42001/procedures/P-6.3-modifications.md` | Procédure de modification, non exécutée. |
+| `complements_42001/procedures/P-7.5-informations-documentees.md` | Procédure 7.5, conservation et accès encore ouverts. |
+| `complements_42001/procedures/P-8.1-maitrise-operationnelle.md` | Limite au loopback local. Pas d'autorisation de production. |
+| `complements_42001/procedures/P-9.2-audit-interne.md` | Renvoie au programme existant. `AUD-9.2` reste `OPEN`. |
+| `complements_42001/procedures/P-9.3-revue-direction.md` | Revue non tenue. `AUD-9.3` reste `PARTIAL`. |
+| `complements_42001/procedures/P-10.2-actions-correctives.md` | Ne remplace pas le journal existant. Un test qui passe ne clôt pas une clause. |
+| `complements_42001/records/REGISTRE_PREUVES.json` | Index des fichiers présents et des trous. |
+| `complements_42001/records/REVUE_DIRECTION_BROUILLON.json` | Statut `NON_TENUE`. |
+| `complements_42001/records/JOURNAL_MODIFICATIONS.json` | Liste d'entrées vide. |
+
+Le modèle anglais du mandat d'audit énonce maintenant `v0.6.3-draft`, 25 `PARTIAL` et 2 `OPEN`. Les phrases fausses restent dans `quarantine/Q-010.md`.
 
 ## Décomptes
 
-Comptage des 62 lignes C01 à C62 du tableau.
+Comptage des lignes C01 à C62 plus C63 et C65. Il n'y a pas de C64.
 
 | Statut | Nombre |
 |---|---|
 | DEMONTRE | 26 |
 | FONCTIONNEL_NON_PROUVE | 5 |
-| FAUX | 23 |
+| FAUX | 25 |
 | NON_VERIFIABLE | 8 |
-| Total | 62 |
+| Total | 64 |
 
 ## Ce qui reste vrai dans le lot
 

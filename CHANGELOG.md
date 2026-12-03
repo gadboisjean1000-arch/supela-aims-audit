@@ -20,6 +20,12 @@ Le jeton RFC 3161 de `v0.6.2-draft` sort de l'arbre courant, comme les jetons pr
 
 Nonce `v0.6.2-draft` : `944377719469061979`. `anchored_at_utc` : `2026-12-03T14:49:48Z`.
 
+### Compléments, toujours dans `v0.6.3-draft`
+
+Les 18 mesures d'annexe A qui manquaient sont ajoutées à `SoA.json` avec la décision `NON_TRANCHEE`. Des modèles, des procédures et des enregistrements vides sont dans `complements_42001/`. Rien n'est approuvé. Les affirmations encore fausses de `AIMS_RESOURCES.json`, `RISK_TREATMENT.json` et du titre de checklist sont déplacées dans `quarantine/`, pas effacées.
+
+Un ancrage intermédiaire de cette branche (série FreeTSA `184789626`, `genTime` `20261203151359Z`, `bundle_sha256` `ded04c4f094dc447f39e6a5f11c8b940b3bd536d1c87d857a70e0da54fa72bbe`) a été remplacé parce que le contenu scellé a encore changé avant la fusion. Le jeton courant est celui des fichiers `TIMESTAMP_RFC3161.*` après le dernier ancrage. Si `rfc3161_anchor.py verify` échoue après une interruption, relancer `python rfc3161_anchor.py anchor`. L'écriture du jeton publie la requête, la réponse et le reçu ensemble après avoir revérifié que le manifeste n'a pas changé pendant l'appel au TSA.
+
 ## v0.6.2-draft — 2026-12-03
 
 Correctifs d'intégrité du lot. Aucune signature humaine nouvelle. Aucune clause passée à `CLOSED` ou `COMPLIANT`. `AUD-7.2` et `AUD-9.2` restent `OPEN`. `AUD-5.1` et `AUD-9.3` restent `PARTIAL`.

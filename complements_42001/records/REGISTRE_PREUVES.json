@@ -1,0 +1,58 @@
+{
+  "document_id": "SUPELA-AIMS-EVIDENCE-INDEX-DRAFT",
+  "status": "BROUILLON_A_COMPLETER_PAR_JEAN",
+  "approved": false,
+  "note": "Index des preuves déjà dans le dépôt et des trous. Une ligne « présente » constate un fichier. Elle ne constate pas la conformité.",
+  "items": [
+    {
+      "clause_or_control": "4.1",
+      "evidence": ["AIMS_CONTEXT.md"],
+      "gap": "A_COMPLETER_PAR_JEAN"
+    },
+    {
+      "clause_or_control": "4.3",
+      "evidence": ["AIMS_SCOPE.md"],
+      "gap": "A_COMPLETER_PAR_JEAN"
+    },
+    {
+      "clause_or_control": "6.1.2",
+      "evidence": ["AI_RISK_METHOD.md", "AI_RISK_REGISTER.jsonl", "complements_42001/MODELE_APPRECIATION_RISQUE.md"],
+      "gap": "Le modèle est vide. Les scores résiduels du registre ne sont pas un calcul."
+    },
+    {
+      "clause_or_control": "6.1.3",
+      "evidence": ["SoA.json", "RISK_TREATMENT.json", "complements_42001/ANNEXE_A_CARTOGRAPHIE.md"],
+      "gap": "18 mesures NON_TRANCHEE. Le plan de traitement n'est pas approuvé."
+    },
+    {
+      "clause_or_control": "6.1.4",
+      "evidence": ["AI_IMPACT_ASSESSMENTS/AIA_TEMPLATE.md", "AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md", "complements_42001/MODELE_EVALUATION_IMPACT.md"],
+      "gap": "A.5.5 non tranchée. AIA-001 non ratifiée."
+    },
+    {
+      "clause_or_control": "7.2",
+      "evidence": ["COMPETENCE_REGISTER.json"],
+      "gap": "evidence_records vide. AUD-7.2 OPEN."
+    },
+    {
+      "clause_or_control": "7.5",
+      "evidence": ["MANIFEST_AIMS.sha256.json", "complements_42001/procedures/P-7.5-informations-documentees.md"],
+      "gap": "Conservation et accès : A_COMPLETER_PAR_JEAN."
+    },
+    {
+      "clause_or_control": "9.2",
+      "evidence": ["INTERNAL_AUDIT_PROGRAM.md", "AUDIT_MANDATE_RFP_9_2.md", "ISO19011_AUDIT_CHECKLIST.md"],
+      "gap": "Auditeur non nommé. AUD-9.2 OPEN. Checklist non vérifiée contre ISO 19011:2026."
+    },
+    {
+      "clause_or_control": "9.3",
+      "evidence": ["GOVERNANCE_APPROVAL_RECORD.json", "complements_42001/records/REVUE_DIRECTION_BROUILLON.json"],
+      "gap": "Revue NON_TENUE. Signature locale non revérifiable sans la chaîne publique."
+    },
+    {
+      "clause_or_control": "10.2",
+      "evidence": ["CORRECTIVE_ACTION_LOG.jsonl", "complements_42001/procedures/P-10.2-actions-correctives.md"],
+      "gap": "A_COMPLETER_PAR_JEAN"
+    }
+  ]
+}

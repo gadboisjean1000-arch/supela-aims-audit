@@ -228,7 +228,7 @@ def build_audit_entries() -> List[Dict[str, Any]]:
             "Traitement des risques et Déclaration d'Applicabilité (SoA)",
             "AUTH-01, AUTH-02, ECDSA P-256 + SoA.json + RISK_TREATMENT.json",
             "SoA.json + RISK_TREATMENT.json approuvés",
-            "SoA.json (20 contrôles Annexe A) + RISK_TREATMENT.json (6 risques) générés localement"
+            "SoA.json (38 identifiants Annexe A, dont 18 NON_TRANCHEE) + RISK_TREATMENT.json (6 risques). Le décompte antérieur « 20 contrôles » est dans quarantine/Q-034.md."
             if (soa_exists and risk_treat_exists)
             else "Contrôles candidats implémentés en code ; SoA/traitement absents",
             "PARTIAL" if (soa_exists and risk_treat_exists) else "OPEN",

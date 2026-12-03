@@ -3,7 +3,7 @@
 > **Statut :** `DRAFT / CANDIDAT — NON RATIFIÉ PAR LA DIRECTION`  
 > **Discipline :** `0$ PMU` (bibliothèque standard Python 3 uniquement, zéro dépendance tierce, zéro modification des dépôts scellés voisins)  
 > **Avertissement normatif :** Ce dossier rassemble des contrôles techniques exécutables et un corpus documentaire candidat aligné sur ISO/IEC 42001:2023. Il ne constitue pas une certification ni une déclaration de conformité.  
-> **Vérification du 2026-12-03 :** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md). Textes déplacés, non supprimés : [quarantine/README.md](quarantine/README.md).
+> **Vérification du 2026-12-03 :** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md). Textes déplacés, non supprimés : [quarantine/README.md](quarantine/README.md). Brouillons à compléter, non approuvés : [complements_42001/README.md](complements_42001/README.md).
 
 ---
 
@@ -15,7 +15,7 @@
 - **Horodatage RFC 3161 :** [rfc3161_anchor.py](rfc3161_anchor.py) — construction DER `TimeStampReq`, vérification `TimeStampResp` (`TSTInfo` + `imprint` + `nonce`) sur `bundle_sha256` et vérification locale reproductible.
 - **Dépôt Zenodo & DOI :** [zenodo_deposit.py](zenodo_deposit.py) — export API Zenodo (`$env:ZENODO_TOKEN`) et injection de DOI officiel (`apply-doi`) dans `CITATION.cff`, `citation.bib` et `orcid_work_v3.json`.
 - **Suites adversariales (`BREAK-01`..`05`) :** [test_break_01.py](test_break_01.py), [test_break_02.py](test_break_02.py), [test_break_03.py](test_break_03.py), [test_break_04.py](test_break_04.py), [test_break_05_network_integrity.py](test_break_05_network_integrity.py), [test_rfc3161_anchor.py](test_rfc3161_anchor.py), [test_zenodo_deposit.py](test_zenodo_deposit.py).
-- **Corpus ISO/IEC 42001 & Audit (ISO 19011:2026) :** [AIMS_SCOPE.md](AIMS_SCOPE.md), [ISO19011_AUDIT_CHECKLIST.md](ISO19011_AUDIT_CHECKLIST.md), [audit_register.jsonl](audit_register.jsonl), [SoA.json](SoA.json), [AI_RISK_METHOD.md](AI_RISK_METHOD.md), [DECLARATION_CONFORMITE_REDUITE.md](DECLARATION_CONFORMITE_REDUITE.md), [AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md](AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md).
+- **Corpus ISO/IEC 42001 et checklist locale (référence ISO 19011:2026, non vérifiée contre cette édition) :** [AIMS_SCOPE.md](AIMS_SCOPE.md), [ISO19011_AUDIT_CHECKLIST.md](ISO19011_AUDIT_CHECKLIST.md), [audit_register.jsonl](audit_register.jsonl), [SoA.json](SoA.json), [AI_RISK_METHOD.md](AI_RISK_METHOD.md), [DECLARATION_CONFORMITE_REDUITE.md](DECLARATION_CONFORMITE_REDUITE.md), [AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md](AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md).
 
 ---
 

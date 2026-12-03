@@ -49,3 +49,10 @@ Une correction d'édition laisse l'ancien libellé dans une fiche. Le texte cour
 | Q-028 | FAUX | orcid_work_v3.json, url et external-id | Aucun tag git v0.6.2-draft n'existe (tags présents : v0.6.0-draft, v0.6.1-draft). L'URL de release ne résout pas un objet publié. Elle est remplacée par l'URL du dépôt, qui existe. Aucune release n'a été créée. |
 | Q-029 | NON_VERIFIABLE | ISO19011_AUDIT_CHECKLIST.md, titre | Le titre ne donnait pas l'édition. L'édition courante est ISO 19011:2026. L'ancien titre est conservé ici. |
 | Q-030 | DEMONTRE | AIMS_SCOPE.md, section 1 | Changement d'identifiant de lot après modification du contenu scellé. L'ancien identifiant v0.6.2-draft reste celui du lot précédent, décrit dans CHANGELOG.md. Ce n'est pas une affirmation fausse : le texte d'origine est gardé ici. |
+| Q-031 | NON_VERIFIABLE | AIMS_RESOURCES.json et déclaration | Observation Python 3.15.2 encore présente hors de Q-004. |
+| Q-032 | FAUX | RISK_TREATMENT.json | AUD-5.1 et AUD-9.3 marqués OPEN. |
+| Q-034 | DEMONTRE | audit_register.jsonl | Décompte antérieur de 20 contrôles, conservé. |
+| Q-035 | FAUX | RISK_TREATMENT.json | Score inhérent 16 au lieu de 15. |
+| Q-036 | FAUX | Checklist et README | Titre qui présentait la liste comme faite selon ISO 19011:2026. |
+| Q-037 | DEMONTRE | rfc3161_anchor.py | User-Agent figé sur 0.6.2-draft. |
+| Q-038 | NON_VERIFIABLE | RISK_TREATMENT.json | Scores résiduels sans calcul. |
