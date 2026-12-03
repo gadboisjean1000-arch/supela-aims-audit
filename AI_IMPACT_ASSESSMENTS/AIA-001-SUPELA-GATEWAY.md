@@ -66,6 +66,6 @@
 
 - **Statut actuel :** `DRAFT / CANDIDAT` (exécutions techniques `BREAK-01`, `BREAK-02`, `BREAK-03` et sidecar loopback uniquement).
 - **Écarts ouverts bloquants pour une homologation complète :**
-  - approbation formelle par la direction (`AUD-5.1`, `AUD-9.3`) ;
+  - [Q-024](../quarantine/Q-024.md) (FAUX)
   - gestion matérielle/entreprise des clés ECDSA (HSM / PKI organisationnelle) ;
   - audit interne indépendant (`AUD-9.2`) et registre des compétences (`AUD-7.2`).

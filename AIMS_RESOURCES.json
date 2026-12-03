@@ -9,7 +9,7 @@
   "technical_resources": [
     {
       "resource_id": "RES-TECH-01",
-      "name": "Runtime Python 3 stdlib (observé : Python 3.15.2 sur Windows)",
+      "name": "Runtime Python 3 stdlib (compatible 3.10+ ; observation 3.15.2 en quarantine/Q-031.md, NON_VERIFIABLE)",
       "cost_model": "0$ PMU (zéro paquet tiers, zéro licence payante)",
       "status": "AVAILABLE_LOCAL"
     },

@@ -1,4 +1,4 @@
-# Déclaration de conformité technique réduite — Supela AIMS (`v0.6.2-draft`)
+# Déclaration de conformité technique réduite — Supela AIMS (`v0.6.3-draft`)
 
 > **Statut :** `DRAFT / CANDIDAT TECHNIQUE — NON CERTIFIÉ ISO, NON RATIFIÉ COMME SYSTÈME DE MANAGEMENT`  
 > **Périmètre exact :** ce dépôt ([AIMS_SCOPE.md](AIMS_SCOPE.md))  
@@ -8,7 +8,7 @@
 
 ## 1. Ce qui est techniquement établi (périmètre local uniquement)
 
-Contrôles techniques de ce dépôt (bibliothèque standard Python, `0$ PMU`). La CI GitHub Actions les rejoue sur Python 3.10, 3.11 et 3.12. Un poste de développement a observé Python 3.15.2 ; cette observation n'est pas un prérequis du lot.
+Contrôles techniques de ce dépôt (bibliothèque standard Python, `0$ PMU`). La CI GitHub Actions les rejoue sur Python 3.10, 3.11 et 3.12. L'observation Python 3.15.2 est dans [Q-031](quarantine/Q-031.md) (NON_VERIFIABLE). Elle n'est pas un prérequis du lot.
 - **Gouvernance d'autorité (`AUTH-01` / `AUTH-02`) :** non-amplification fail-closed $A(C) \le \min A(P_{\text{req}})$, graphe d'états explicite, recalcul du cône de dépendance et rétraction dynamique vers `SUSPENDUE` sans effacement historique ([supela_auth_engine.py](supela_auth_engine.py)).
 - **Cryptographie & PKI locale :** signatures ECDSA NIST P-256 (RFC 6979, BIP-62 *low-S*), PKI à 3 niveaux (`ROOT -> RUNTIME -> EPHEMERAL`), CRL anti-rollback et exclusion dure des IA de toute ratification humaine ([supela_p256.py](supela_p256.py), [supela_pki.py](supela_pki.py)).
 - **Exposition réseau loopback & porte d'intégrité :** sidecar HTTP `127.0.0.1` avec persistance SQLite WAL anti-*split-brain*, révocation auto sur CRL (`POST /pki/crl`) et porte fail-closed (`GET /audit/integrity`, [audit_integrity_gate.py](audit_integrity_gate.py)).

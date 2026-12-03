@@ -37,7 +37,7 @@ Dans le périmètre `supela_aims_audit`, Supela opère comme **concepteur et op�
 3. **Discipline `BREAK -> BUILD` :**
    - Chaque règle normative candidate (`AUTH-01`, `AUTH-02`) doit être confrontée à un banc adversarial exécutable (`BREAK-01`, `BREAK-02`) avant toute promotion expérimentale.
 4. **Maturité organisationnelle en construction :**
-   - Les mécanismes techniques d'exécution et de journalisation append-only existent localement, mais les processus organisationnels formels (ratification de direction `5.1`, évaluation d'impacts `6.1.4`/`8.4`, registre de compétences `7.2`, audit indépendant `9.2`, revue de direction `9.3`) restent ouverts (`OPEN`).
+   - Libellé d'origine : [Q-007](quarantine/Q-007.md) (FAUX).
 5. **Limites cryptographiques assumées du module local :**
    - Dans la version candidate actuelle de `supela_auth_engine.py`, le champ `signature` des événements `AUTH-02` reste explicitement `null` ; l'intégrité locale du lot repose sur le scellement SHA-256 (`MANIFEST_AIMS.sha256.json`) et le chaînage `previous_event_id`.
 

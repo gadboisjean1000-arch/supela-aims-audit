@@ -1,18 +1,20 @@
-# Checklist d'Audit ISO/IEC 42001 selon ISO 19011 — Projet Supela
+# Checklist locale d'audit ISO/IEC 42001 — référence ISO 19011:2026, non réécrite ni vérifiée contre cette édition — Projet Supela
 
 > **Statut documentaire :** `DRAFT / CANDIDAT — EN ATTENTE D'AUDITEUR INDÉPENDANT`  
-> **Référentiels authentiques :** `ISO/IEC 42001:2023` (exigences AIMS), `ISO 19011:2018` (lignes directrices d'audit), `ISO/IEC 23894` (gestion des risques IA), `ISO/IEC 42005` (évaluation d'impact IA), Loi 25 (Québec).  
-> *(Note : la mention « ISO/IEC 42002 » présente dans certains brouillons externes ne correspond pas à la norme de risques/impact ; utiliser `ISO/IEC 23894` et `ISO/IEC 42005`.)*
+> **Référentiels :** `ISO/IEC 42001:2023` (exigences AIMS ; édition courante, aucun amendement recensé), `ISO 19011:2026` (lignes directrices d'audit), `ISO/IEC 23894:2023` (gestion des risques IA), `ISO/IEC 42005:2025` (évaluation d'impact IA).  
+> L'en-tête d'origine est conservé intact : [Q-011](quarantine/Q-011.md). `ISO 19011:2018` est FAUX comme édition courante (retirée le 2026-05-27). `ISO/IEC 23894` et `ISO/IEC 42005` sans année étaient incomplets ; les éditions ci-dessus sont les textes publiés. Loi 25 : [Q-014](quarantine/Q-014.md) (FAUX comme critère de cette liste).  
+> Cette liste n'a pas été réécrite pour ISO 19011:2026. Elle n'est pas une checklist certifiée. Un résumé public (ASCB) parle d'ajouts sur l'audit à distance et les outils d'IA dans la compétence de l'auditeur ; ce dépôt ne contient pas le texte de la norme pour le confirmer phrase à phrase.  
+> La note d'origine sur « ISO/IEC 42002 » est exacte sur le fond et conservée dans [Q-011](quarantine/Q-011.md) : ce numéro n'est pas la norme de risque ni d'impact. Aucune ISO/IEC 42002 ne figure au catalogue ISO/IEC JTC 1/SC 42 consulté. Le risque est ISO/IEC 23894:2023. L'impact est ISO/IEC 42005:2025.
 
 ---
 
 ## Phase 1 — Planification et préparation de l'audit
 
-| Contrôle ISO 19011 | Preuve locale Supela à vérifier | Commande / Artefact |
+| Repère local ([Q-013](quarantine/Q-013.md)) | Preuve locale Supela à vérifier | Commande / Artefact |
 |---|---|---|
-| **1.1 Périmètre & parties prenantes** | Délimitation `IN-SCOPE` / `OUT-OF-SCOPE`, contexte, parties intéressées | [AIMS_SCOPE.md](AIMS_SCOPE.md), [AIMS_CONTEXT.md](AIMS_CONTEXT.md), [INTERESTED_PARTIES.json](INTERESTED_PARTIES.json) |
-| **1.2 Équipe d'audit & impartialité** | Auditeur indépendant distinct des auteurs et du futur certificateur | [INTERNAL_AUDIT_PROGRAM.md](INTERNAL_AUDIT_PROGRAM.md), [AUDIT_MANDATE_RFP_9_2.md](AUDIT_MANDATE_RFP_9_2.md) |
-| **1.3 Revue documentaire préalable** | Politique, risques, SoA, AIA, processus, objectifs, ressources | [AI_POLICY.md](AI_POLICY.md), [AI_RISK_METHOD.md](AI_RISK_METHOD.md), [SoA.json](SoA.json), [AIA-001-SUPELA-GATEWAY.md](AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md) |
+| [Q-013](quarantine/Q-013.md) | Délimitation `IN-SCOPE` / `OUT-OF-SCOPE`, contexte, parties intéressées | [AIMS_SCOPE.md](AIMS_SCOPE.md), [AIMS_CONTEXT.md](AIMS_CONTEXT.md), [INTERESTED_PARTIES.json](INTERESTED_PARTIES.json) |
+| [Q-013](quarantine/Q-013.md) | Auditeur indépendant distinct des auteurs et du futur certificateur | [INTERNAL_AUDIT_PROGRAM.md](INTERNAL_AUDIT_PROGRAM.md), [AUDIT_MANDATE_RFP_9_2.md](AUDIT_MANDATE_RFP_9_2.md) |
+| [Q-013](quarantine/Q-013.md) | Politique, risques, SoA, AIA, processus, objectifs, ressources | [AI_POLICY.md](AI_POLICY.md), [AI_RISK_METHOD.md](AI_RISK_METHOD.md), [SoA.json](SoA.json), [AIA-001-SUPELA-GATEWAY.md](AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md) |
 
 ---
 

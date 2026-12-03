@@ -71,14 +71,14 @@ def build_audit_entries() -> List[Dict[str, Any]]:
     corrective_exists = (BASE_DIR / "CORRECTIVE_ACTION_LOG.jsonl").is_file()
 
     scope_obs = (
-        "AIMS_SCOPE.md rédigé localement (v0.6.2-draft, non ratifié par la direction)"
+        "AIMS_SCOPE.md rédigé localement (v0.6.3-draft, non ratifié par la direction)"
         if scope_exists
         else "AIMS_SCOPE.md absent"
     )
     context_obs = (
-        "AIMS_CONTEXT.md rédigé localement (v0.1.0-draft, non ratifié) + RAPPORT_PROVENANCE_ABC.md"
+        "AIMS_CONTEXT.md rédigé localement (v0.1.0-draft, non ratifié). Q-022 — voir quarantine/Q-022.md (NON_VERIFIABLE)"
         if context_exists
-        else "RAPPORT_PROVENANCE_ABC.md et AIMS_SCOPE.md partiels"
+        else "AIMS_SCOPE.md partiel. Q-022 — voir quarantine/Q-022.md (NON_VERIFIABLE)"
     )
     parties_obs = (
         "INTERESTED_PARTIES.json rédigé localement (v0.1.0-draft, non ratifié) + AIMS_SCOPE.md"
@@ -228,7 +228,7 @@ def build_audit_entries() -> List[Dict[str, Any]]:
             "Traitement des risques et Déclaration d'Applicabilité (SoA)",
             "AUTH-01, AUTH-02, ECDSA P-256 + SoA.json + RISK_TREATMENT.json",
             "SoA.json + RISK_TREATMENT.json approuvés",
-            "SoA.json (20 contrôles Annexe A) + RISK_TREATMENT.json (6 risques) générés localement"
+            "SoA.json (38 identifiants Annexe A, dont 18 NON_TRANCHEE) + RISK_TREATMENT.json (6 risques). Le décompte antérieur « 20 contrôles » est dans quarantine/Q-034.md."
             if (soa_exists and risk_treat_exists)
             else "Contrôles candidats implémentés en code ; SoA/traitement absents",
             "PARTIAL" if (soa_exists and risk_treat_exists) else "OPEN",

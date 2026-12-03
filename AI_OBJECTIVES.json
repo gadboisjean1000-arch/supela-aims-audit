@@ -39,16 +39,16 @@
       "title": "Exposition HTTP loopback déterministe sans bifurcation causale",
       "metric": "0 erreur inattendue, 0 split-brain et latence p99 < 100 ms sous 8 threads",
       "target": "unexpected_errors == 0, split_brain_detected == false, p99_ms < 100",
-      "observed_current": "0 erreur, split_brain_detected=false, client p99=46.248 ms (sidecar_benchmark_report.json)",
+      "observed_current": "Q-009 — voir quarantine/Q-009.md (NON_VERIFIABLE)",
       "owner": "Opérateur local Supela",
       "status": "ACHIEVED_LOCALLY_CANDIDATE"
     },
     {
       "objective_id": "OBJ-05",
-      "title": "Clôture humaine des 4 exigences organisationnelles OPEN",
+      "title": "Q-008 — voir quarantine/Q-008.md (FAUX)",
       "metric": "Nombre de clauses OPEN restantes dans audit_register.jsonl",
       "target": "0 clause OPEN après signature directionnelle, saisie des compétences et audit indépendant",
-      "observed_current": "4 clauses OPEN (AUD-5.1, AUD-7.2, AUD-9.2, AUD-9.3)",
+      "observed_current": "Q-008 — voir quarantine/Q-008.md (FAUX)",
       "owner": "Jean-François Gadbois (Direction) & Auditeur indépendant",
       "status": "OPEN_PENDING_HUMAN_ACTION"
     }

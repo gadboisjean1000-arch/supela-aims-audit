@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Supela AIMS Audit (v0.6.2-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite"
+title: "Supela AIMS Audit (v0.6.3-draft): Executable Fail-Closed ISO/IEC 42001:2023 Governance Engine, ECDSA P-256 PKI & Adversarial Suite"
 message: "If you use this audit package, fail-closed governance engine, or ISO/IEC 42001:2023 controls in academic, institutional, or engineering work, please cite it using these metadata."
 type: software
 authors:
@@ -7,7 +7,7 @@ authors:
     given-names: "Jean-François"
     orcid: "https://orcid.org/0009-0001-5361-6795"
     affiliation: "Supela K Omega"
-version: "0.6.2-draft"
+version: "0.6.3-draft"
 date-released: "2026-12-03"
 license: "Apache-2.0"
 repository-code: "https://github.com/gadboisjean1000-arch/supela-aims-audit"

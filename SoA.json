@@ -1,12 +1,12 @@
 {
   "document_id": "SUPELA-AIMS-SOA-001",
   "clause": "6.1.3",
-  "title": "Déclaration d'Applicabilité (Statement of Applicability) — Référence Annexe A ISO/IEC 42001:2023",
-  "version": "0.1.0-draft",
+  "title": "Brouillon de déclaration d'applicabilité — 38 identifiants de l'annexe A, décisions non approuvées",
+  "version": "0.2.0-draft",
   "status": "DRAFT_CANDIDATE_UNRATIFIED",
   "updated_at": "2026-12-01",
   "target_industry": "Passerelle d'agents IA / Gouvernance technique",
-  "normative_disclaimer": "Brouillon candidat non ratifié par la direction. Les statuts techniques reflètent l'état local réel sans revendication de certification ISO/IEC 42001:2023.",
+  "normative_disclaimer": "Brouillon candidat non ratifié par la direction. Les statuts techniques reflètent l'état local réel sans revendication de certification ISO/IEC 42001:2023. Dix-huit mesures ajoutées en complément sont NON_TRANCHEE : Jean doit les trancher. Le titre antérieur, qui présentait le fichier comme la déclaration d'applicabilité alors qu'il omettait ces mesures, est dans quarantine/Q-015.md.",
   "controls": [
     {
       "control_id": "A.2.2",
@@ -16,6 +16,17 @@
       "justification": "Une politique IA approuvée par la direction est requise pour encadrer la passerelle d'agents IA.",
       "implementation_reference": "AIMS_SCOPE.md, AIMS_CONTEXT.md (AI_POLICY.md formelle encore à approuver)",
       "implementation_status": "PLANNED"
+    },
+    {
+      "control_id": "A.2.3",
+      "domain": "A.2 Politiques relatives à l'IA",
+      "published_name": "Alignment with other organizational policies",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
     },
     {
       "control_id": "A.2.4",
@@ -54,6 +65,17 @@
       "implementation_status": "PARTIAL_CANDIDATE"
     },
     {
+      "control_id": "A.4.3",
+      "domain": "A.4 Ressources pour les systèmes d'IA",
+      "published_name": "Data resources",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
       "control_id": "A.4.4",
       "domain": "A.4 Ressources pour les systèmes d'IA",
       "title": "Ressources en outillage",
@@ -61,6 +83,17 @@
       "justification": "Outils cryptographiques (supela_p256.py), bancs adversariaux et sidecar HTTP tracés et scellés.",
       "implementation_reference": "supela_p256.py, supela_sidecar.py, MANIFEST_AIMS.sha256.json",
       "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.4.5",
+      "domain": "A.4 Ressources pour les systèmes d'IA",
+      "published_name": "System and computing resources",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
     },
     {
       "control_id": "A.4.6",
@@ -99,6 +132,17 @@
       "implementation_status": "PARTIAL_CANDIDATE"
     },
     {
+      "control_id": "A.5.5",
+      "domain": "A.5 Évaluation des impacts des systèmes d'IA",
+      "published_name": "Assessing societal impacts of AI systems",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
       "control_id": "A.6.1.2",
       "domain": "A.6 Cycle de vie des systèmes d'IA",
       "title": "Objectifs pour le développement responsable des systèmes d'IA",
@@ -106,6 +150,39 @@
       "justification": "Exigence d'invariants vérifiables (non-amplification, rétraction dynamique, signature).",
       "implementation_reference": "supela_auth_engine.py, test_break_01.py, test_break_02.py, test_break_03.py",
       "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.6.1.3",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "published_name": "Processes for responsible AI system design and development",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
+      "control_id": "A.6.2.2",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "published_name": "AI system requirements and specification",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
+      "control_id": "A.6.2.3",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "published_name": "Documentation of AI system design and development",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
     },
     {
       "control_id": "A.6.2.4",
@@ -117,6 +194,17 @@
       "implementation_status": "PARTIAL_CANDIDATE"
     },
     {
+      "control_id": "A.6.2.5",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "published_name": "AI system deployment",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
       "control_id": "A.6.2.6",
       "domain": "A.6 Cycle de vie des systèmes d'IA",
       "title": "Exploitation et surveillance du système d'IA",
@@ -124,6 +212,17 @@
       "justification": "Recalcul AUTH-02 en continu et métrologie p50/p95/p99 du sidecar HTTP loopback.",
       "implementation_reference": "supela_sidecar.py, sidecar_benchmark_report.json",
       "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.6.2.7",
+      "domain": "A.6 Cycle de vie des systèmes d'IA",
+      "published_name": "AI system technical documentation",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
     },
     {
       "control_id": "A.6.2.8",
@@ -137,20 +236,53 @@
     {
       "control_id": "A.7.2",
       "domain": "A.7 Données pour les systèmes d'IA",
-      "title": "Données pour l'entraînement et l'évaluation de modèles",
-      "applicable": false,
-      "justification": "Hors périmètre : Supela n'entraîne aucun modèle de fondation ni jeu de données ML dans supela_aims_audit (voir AIMS_SCOPE.md section 7).",
+      "title": "Q-016 — voir quarantine/Q-016.md (FAUX)",
+      "applicable": null,
+      "justification": "Q-017 — voir quarantine/Q-017.md (FAUX)",
       "implementation_reference": "AIMS_SCOPE.md section 7",
-      "implementation_status": "NOT_APPLICABLE"
+      "implementation_status": "Q-017 — voir quarantine/Q-017.md (FAUX)"
+    },
+    {
+      "control_id": "A.7.3",
+      "domain": "A.7 Données pour les systèmes d'IA",
+      "published_name": "Acquisition of data",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
     },
     {
       "control_id": "A.7.4",
       "domain": "A.7 Données pour les systèmes d'IA",
-      "title": "Qualité et provenance des données / preuves soumises",
+      "title": "Q-018 — voir quarantine/Q-018.md (FAUX)",
       "applicable": true,
-      "justification": "Toute preuve soumise à Supela doit porter une provenance explicite, une liaison sujet et être vérifiable.",
+      "justification": "Q-018 — voir quarantine/Q-018.md (FAUX)",
       "implementation_reference": "supela_auth_engine.py (ProofRecord, bound_subjects, provenance)",
       "implementation_status": "PARTIAL_CANDIDATE"
+    },
+    {
+      "control_id": "A.7.5",
+      "domain": "A.7 Données pour les systèmes d'IA",
+      "published_name": "Data provenance",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
+      "control_id": "A.7.6",
+      "domain": "A.7 Données pour les systèmes d'IA",
+      "published_name": "Data preparation",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
     },
     {
       "control_id": "A.8.2",
@@ -162,18 +294,73 @@
       "implementation_status": "PARTIAL_CANDIDATE"
     },
     {
+      "control_id": "A.8.3",
+      "domain": "A.8 Information pour les parties intéressées",
+      "published_name": "External reporting",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
+      "control_id": "A.8.4",
+      "domain": "A.8 Information pour les parties intéressées",
+      "published_name": "Communication of incidents",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
+      "control_id": "A.8.5",
+      "domain": "A.8 Information pour les parties intéressées",
+      "published_name": "Information for interested parties",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
       "control_id": "A.9.2",
       "domain": "A.9 Utilisation des systèmes d'IA",
-      "title": "Processus d'utilisation responsable et supervision humaine",
+      "title": "Q-019 — voir quarantine/Q-019.md (FAUX)",
       "applicable": true,
       "justification": "Une IA ne peut jamais s'auto-ratifier ; la ratification finale reste réservée à l'autorité humaine.",
       "implementation_reference": "AUTHORITY_MATRIX.json, supela_auth_engine.py",
       "implementation_status": "PARTIAL_CANDIDATE"
     },
     {
+      "control_id": "A.9.3",
+      "domain": "A.9 Utilisation des systèmes d'IA",
+      "published_name": "Objectives for responsible use of AI system",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
+      "control_id": "A.9.4",
+      "domain": "A.9 Utilisation des systèmes d'IA",
+      "published_name": "Intended use of the AI system",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
+    },
+    {
       "control_id": "A.10.2",
       "domain": "A.10 Relations avec les tiers et clients",
-      "title": "Répartition des responsabilités avec les fournisseurs tiers",
+      "title": "Q-020 — voir quarantine/Q-020.md (FAUX)",
       "applicable": true,
       "justification": "Les fournisseurs de LLM tiers sont traités comme externes non souverains dans AIMS_SCOPE.md.",
       "implementation_reference": "AIMS_SCOPE.md section 7, INTERESTED_PARTIES.json",
@@ -182,11 +369,22 @@
     {
       "control_id": "A.10.3",
       "domain": "A.10 Relations avec les tiers et clients",
-      "title": "Fournisseurs et partenaires",
+      "title": "Q-021 — voir quarantine/Q-021.md (FAUX)",
       "applicable": true,
       "justification": "Exigences contractuelles et de vérification à formaliser avant intégration de modèles tiers en production.",
       "implementation_reference": "AIMS_CONTEXT.md section 4",
       "implementation_status": "PLANNED"
+    },
+    {
+      "control_id": "A.10.4",
+      "domain": "A.10 Relations avec les tiers et clients",
+      "published_name": "Customers",
+      "title": "A_COMPLETER_PAR_JEAN",
+      "applicable": null,
+      "applicability_decision": "NON_TRANCHEE",
+      "justification": "BROUILLON. Jean doit inclure ou exclure cette mesure et écrire le motif. Aucune décision n'est prise. Ce n'est pas une approbation.",
+      "implementation_reference": "A_COMPLETER_PAR_JEAN",
+      "implementation_status": "DRAFT_A_COMPLETER"
     }
   ]
 }

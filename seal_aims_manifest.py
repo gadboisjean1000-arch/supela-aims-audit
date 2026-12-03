@@ -48,8 +48,8 @@ def _bundle_digest(files: dict[str, str]) -> str:
 def seal() -> dict[str, object]:
     files = _collect_files()
     manifest: dict[str, object] = {
-        "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.2-draft",
-        "version": "0.6.2-draft",
+        "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.3-draft",
+        "version": "0.6.3-draft",
         "status": "DRAFT_CANDIDATE_UNRATIFIED",
         "file_count": len(files),
         "files": files,
