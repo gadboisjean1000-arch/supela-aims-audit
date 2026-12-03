@@ -25,3 +25,5 @@ jobs:
         run: python -m unittest discover -s . -p "test_*.py" -v
       - name: Verify sealed manifest
         run: python seal_aims_manifest.py --verify
+      - name: Verify RFC 3161 anchor
+        run: python rfc3161_anchor.py verify
