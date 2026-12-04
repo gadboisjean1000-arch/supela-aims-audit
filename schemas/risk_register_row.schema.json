@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supela.org/schemas/aims/risk_register_row.schema.json",
+  "title": "Supela AIMS AI Risk Register JSONL Row",
+  "type": "object",
+  "required": ["record_type", "risk_id", "clause", "title", "status", "evidence"],
+  "properties": {
+    "record_type": { "type": "string", "enum": ["RISK", "OPPORTUNITY"] },
+    "risk_id": { "type": "string", "pattern": "^(RISK|OPP)-AI-[0-9]+$" },
+    "clause": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "likelihood": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "severity": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "autonomy_factor": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+    "inherent_score": { "type": "integer", "minimum": 1, "maximum": 25 },
+    "residual_score": { "type": ["integer", "string"] },
+    "residual_level": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "minLength": 1 },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false
+}

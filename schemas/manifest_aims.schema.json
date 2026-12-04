@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supela.org/schemas/aims/manifest_aims.schema.json",
+  "title": "Supela AIMS SHA-256 Sealed Manifest",
+  "type": "object",
+  "required": [
+    "manifest_id",
+    "version",
+    "status",
+    "file_count",
+    "files",
+    "bundle_sha256"
+  ],
+  "properties": {
+    "manifest_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["DRAFT_CANDIDATE_UNRATIFIED"] },
+    "file_count": { "type": "integer", "minimum": 1 },
+    "files": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    },
+    "bundle_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "additionalProperties": false
+}

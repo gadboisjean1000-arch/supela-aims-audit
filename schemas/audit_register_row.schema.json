@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supela.org/schemas/aims/audit_register_row.schema.json",
+  "title": "Supela AIMS Audit Register JSONL Row",
+  "type": "object",
+  "required": [
+    "audit_id",
+    "clause",
+    "title",
+    "supela_control",
+    "required_evidence",
+    "observed_evidence",
+    "status",
+    "gap",
+    "action_priority",
+    "updated_at",
+    "normative_disclaimer"
+  ],
+  "properties": {
+    "audit_id": { "type": "string", "pattern": "^AUD-[0-9]+(\\.[0-9]+){1,2}$" },
+    "clause": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "supela_control": { "type": "string", "minLength": 1 },
+    "required_evidence": { "type": "string", "minLength": 1 },
+    "observed_evidence": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["OPEN", "PARTIAL", "EVIDENCED", "NONCONFORMITY", "NOT_APPLICABLE"]
+    },
+    "gap": { "type": "string", "minLength": 1 },
+    "action_priority": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string", "minLength": 10 },
+    "normative_disclaimer": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

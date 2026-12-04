@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supela.org/schemas/aims/governance_approval.schema.json",
+  "title": "Supela AIMS Governance Approval Record",
+  "type": "object",
+  "required": [
+    "document_id",
+    "clauses",
+    "title",
+    "version",
+    "status",
+    "normative_disclaimer",
+    "human_approver",
+    "approval_scope",
+    "direction_review_inputs",
+    "direction_review_minutes_ref",
+    "human_cert_id",
+    "human_signature_b64",
+    "signed_at_utc"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "minLength": 1 },
+    "clauses": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["AWAITING_HUMAN_SIGNATURE", "HUMAN_SIGNED"] },
+    "normative_disclaimer": { "type": "string", "minLength": 1 },
+    "human_approver": { "type": "string", "minLength": 1 },
+    "approval_scope": { "type": "array", "items": { "type": "string" } },
+    "direction_review_inputs": { "type": "object" },
+    "direction_review_minutes_ref": { "type": "string", "minLength": 1 },
+    "human_cert_id": { "type": "string", "minLength": 1 },
+    "human_signature_b64": { "type": "string", "minLength": 1 },
+    "signed_at_utc": { "type": "string", "minLength": 10 }
+  },
+  "additionalProperties": false
+}

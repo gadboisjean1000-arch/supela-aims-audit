@@ -158,7 +158,7 @@ class TestAuditRegisterAndArtifacts(unittest.TestCase):
         files = manifest["files"]
         self.assertNotIn("sidecar_benchmark_report.json", files)
         self.assertNotIn("break_02_events.jsonl", files)
-        self.assertEqual(manifest["version"], "0.6.3-draft")
+        self.assertEqual(manifest["version"], "0.6.4-draft")
         for rel in files:
             blob = (BASE_DIR / rel).read_bytes()
             self.assertNotIn(b"\r", blob, rel)

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supela.org/schemas/aims/competence_register.schema.json",
+  "title": "Supela AIMS Competence Register (ISO/IEC 42001:2023 Clause 7.2)",
+  "type": "object",
+  "required": [
+    "document_id",
+    "clause",
+    "title",
+    "version",
+    "status",
+    "updated_at",
+    "normative_disclaimer",
+    "required_competencies",
+    "evidence_records"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "minLength": 1 },
+    "clause": { "const": "7.2" },
+    "title": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["AWAITING_HUMAN_EVIDENCE", "HUMAN_EVIDENCE_RECORDED"] },
+    "updated_at": { "type": "string", "minLength": 10 },
+    "normative_disclaimer": { "type": "string", "minLength": 1 },
+    "required_competencies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role_id", "competencies"],
+        "properties": {
+          "role_id": { "type": "string", "minLength": 1 },
+          "competencies": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence_records": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  },
+  "additionalProperties": false
+}

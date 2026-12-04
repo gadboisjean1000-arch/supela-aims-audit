@@ -48,7 +48,7 @@ Projet Supela
 
 ## 3. English Outreach Version (Corrected for Epistemic Accuracy)
 
-**Subject:** Request for Independent Internal Audit (ISO/IEC 42001:2023 Clause 9.2) — Supela AIMS (`v0.6.3-draft`)
+**Subject:** Request for Independent Internal Audit (ISO/IEC 42001:2023 Clause 9.2) — Supela AIMS (`v0.6.4-draft`)
 
 Dear [Auditor Name],
 
@@ -56,7 +56,7 @@ I am contacting you regarding an independent internal audit engagement for our A
 
 **Project Context:**
 - **Framework:** Supela AIMS (Artificial Intelligence Management System) — technical AI agent authority gateway
-- **Current Version:** `v0.6.3-draft` (`DRAFT_CANDIDATE_UNRATIFIED`, not an ISO certification). The withdrawn `v0.5.0-draft` sentence is in [Q-010](quarantine/Q-010.md).
+- **Current Version:** `v0.6.4-draft` (`DRAFT_CANDIDATE_UNRATIFIED`, not an ISO certification). The withdrawn `v0.5.0-draft` sentence is in [Q-010](quarantine/Q-010.md).
 - **Technical Posture:** `AUTH-01`/`AUTH-02` fail-closed authority engine, ECDSA NIST P-256 signatures, 3-tier local PKI + anti-rollback CRL, loopback HTTP sidecar with SQLite WAL, and adversarial test suites (`BREAK-01`..`04`)
 - **Key Directory:** `supela_aims_audit/` (isolated, sealed by SHA-256 manifest)
 

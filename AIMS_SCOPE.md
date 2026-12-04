@@ -11,7 +11,7 @@
 | Champ | Valeur |
 |---|---|
 | **Identifiant** | `SUPELA-AIMS-SCOPE-001` |
-| **Version** | `0.6.3-draft` |
+| **Version** | `0.6.4-draft` |
 | **Statut** | `CANDIDAT / NON RATIFIÉ` |
 | **Auteur / Propriétaire** | Jean-François Gadbois / Projet Supela |
 | **Date d'établissement** | `2026-12-01` |

@@ -1,4 +1,4 @@
-# Supela AIMS Audit (`v0.6.3-draft`)
+# Supela AIMS Audit (`v0.6.4-draft`)
 
 > **Statut :** `DRAFT / CANDIDAT — NON RATIFIÉ PAR LA DIRECTION`  
 > **Discipline :** `0$ PMU` (bibliothèque standard Python 3 uniquement, zéro dépendance tierce, zéro modification des dépôts scellés voisins)  
@@ -16,21 +16,25 @@
 - **Dépôt Zenodo & DOI :** [zenodo_deposit.py](zenodo_deposit.py) — export API Zenodo (`$env:ZENODO_TOKEN`) et injection de DOI officiel (`apply-doi`) dans `CITATION.cff`, `citation.bib` et `orcid_work_v3.json`.
 - **Suites adversariales (`BREAK-01`..`05`) :** [test_break_01.py](test_break_01.py), [test_break_02.py](test_break_02.py), [test_break_03.py](test_break_03.py), [test_break_04.py](test_break_04.py), [test_break_05_network_integrity.py](test_break_05_network_integrity.py), [test_rfc3161_anchor.py](test_rfc3161_anchor.py), [test_zenodo_deposit.py](test_zenodo_deposit.py).
 - **Corpus ISO/IEC 42001 et checklist locale (référence ISO 19011:2026, non vérifiée contre cette édition) :** [AIMS_SCOPE.md](AIMS_SCOPE.md), [ISO19011_AUDIT_CHECKLIST.md](ISO19011_AUDIT_CHECKLIST.md), [audit_register.jsonl](audit_register.jsonl), [SoA.json](SoA.json), [AI_RISK_METHOD.md](AI_RISK_METHOD.md), [DECLARATION_CONFORMITE_REDUITE.md](DECLARATION_CONFORMITE_REDUITE.md), [AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md](AI_IMPACT_ASSESSMENTS/AIA-001-SUPELA-GATEWAY.md).
+- **Normalisation CTO & Contrats JSON Schema Draft 2020-12 (`v0.6.4-draft`) :** [aims_iso_validator.py](aims_iso_validator.py), [tpm_silicon_anchor.py](tpm_silicon_anchor.py), [schemas/](schemas/soa.schema.json), [SECURITY.md](SECURITY.md), [NOTICE](NOTICE), [pyproject.toml](pyproject.toml), [Makefile](Makefile), [verify_all.ps1](verify_all.ps1).
 
 ---
 
 ## 2. Vérification locale reproductible
 
 ```powershell
+python -m compileall -q .
+python aims_iso_validator.py --strict
 python seal_aims_manifest.py --verify
 python rfc3161_anchor.py verify
+python tpm_silicon_anchor.py probe
 python audit_integrity_gate.py --human-public-chain ..\supela_human_keys\human_pki_public_chain.json
 python -m unittest discover -s . -p "test_*.py" -v
 python run_break_02.py
 python run_sidecar_benchmark.py
 ```
 
-La même suite et `seal_aims_manifest.py --verify` tournent en CI (Python 3.10, 3.11, 3.12) via [.github/workflows/ci.yml](.github/workflows/ci.yml). `break_02_events.jsonl` et `sidecar_benchmark_report.json` sont des sorties de run non reproductibles : elles ne font pas partie du manifeste. L'historique des jetons RFC 3161 remplacés est dans [CHANGELOG.md](CHANGELOG.md).
+La même suite, `aims_iso_validator.py --strict` et `seal_aims_manifest.py --verify` tournent en CI (Linux Python 3.10/3.11/3.12 et Windows Python 3.12) via [.github/workflows/ci.yml](.github/workflows/ci.yml). `break_02_events.jsonl` et `sidecar_benchmark_report.json` sont des sorties de run non reproductibles : elles ne font pas partie du manifeste. L'historique des jetons RFC 3161 remplacés est dans [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

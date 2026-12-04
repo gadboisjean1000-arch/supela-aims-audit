@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supela.org/schemas/aims/tpm_anchor_report.schema.json",
+  "title": "Supela TPM 2.0 Silicon Anchor Probe/Anchor/Verify Report",
+  "type": "object",
+  "required": [
+    "schema",
+    "command",
+    "timestamp_utc",
+    "platform",
+    "tpm_present",
+    "hardware_bound",
+    "status",
+    "q_verdict",
+    "tools_detected",
+    "details"
+  ],
+  "properties": {
+    "schema": { "const": "supela-tpm-anchor/1.0" },
+    "command": { "type": "string", "enum": ["probe", "anchor", "verify"] },
+    "timestamp_utc": { "type": "string", "minLength": 10 },
+    "platform": { "type": "string", "minLength": 1 },
+    "tpm_present": { "type": "boolean" },
+    "hardware_bound": { "type": "boolean" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "TPM_ABSENT_OR_UNAVAILABLE",
+        "TPM_PRESENT_UNATTESTED",
+        "TPM_ANCHOR_FAILED_CLOSED",
+        "TPM_QUOTED_UNVERIFIED",
+        "TPM_QUOTE_VERIFIED"
+      ]
+    },
+    "q_verdict": { "type": "string", "enum": ["ETABLI", "REFUTE", "INCONNU"] },
+    "pcr_index": { "type": ["integer", "null"], "minimum": 0, "maximum": 23 },
+    "target_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "nonce_hex": { "type": ["string", "null"], "pattern": "^[a-f0-9]+$" },
+    "tools_detected": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "null"] }
+    },
+    "details": { "type": "object" }
+  },
+  "additionalProperties": false
+}

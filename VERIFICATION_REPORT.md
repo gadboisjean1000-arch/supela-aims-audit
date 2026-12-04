@@ -137,3 +137,15 @@ Comptage des lignes C01 à C62 plus C63 et C65. Il n'y a pas de C64.
 ## Ce qui reste vrai dans le lot
 
 Le code, les tests et les brouillons restent. Les statuts du registre n'ont pas été promus. La signature du 2026-12-01 n'a pas été refaite : elle ne couvre pas les textes modifiés depuis, y compris cette revue. `production_authorized` reste faux tant que les portes humaines ouvertes et la chaîne publique manquante ne sont pas levées par Jean, pas par ce rapport.
+
+---
+
+## Normalisation CTO & ISO/IEC 42001:2023 (2026-12-04 — `v0.6.4-draft`)
+
+> Les sections ci-dessus (C01..C65 et décomptes au 2026-12-03) sont conservées intactes conformément à la monotonie $K_t \subseteq K_{t+1}$.
+
+Ajouts exécutables vérifiés dans `v0.6.4-draft` :
+- `SoA.json` : les 38 contrôles portent désormais un champ uniforme `applicability_decision` sans trancher les 18 contrôles `NON_TRANCHEE` ; `A.7.2` conserve ses pointeurs `quarantine/Q-016.md` et `quarantine/Q-017.md` sous `implementation_status: "QUARANTINED"`.
+- `schemas/*.schema.json` (8 schémas Draft 2020-12), `aims_iso_validator.py`, `test_aims_iso_validator.py` : validation mécanique fail-closed (`ETABLI` uniquement pour les vérifications mécaniques) ; les portes `AUD-5.1/9.3`, `AUD-7.2`, `AUD-9.2`, les 18 décisions SoA et `SILICON-TPM-2.0` restent explicitement `INCONNU`.
+- `tpm_silicon_anchor.py`, `test_tpm_silicon_anchor.py` : sonde et ancrage TPM 2.0 fail-closed sans aucune simulation (`hardware_bound=false` tant qu'une quote `tpm2_checkquote` n'a pas retourné `0`).
+- Standards CTO : `SECURITY.md`, `NOTICE`, `.editorconfig`, `pyproject.toml`, `Makefile`, `verify_all.ps1`, CI `.github/workflows/ci.yml` (Linux 3.10–3.12 + Windows 3.12, actions épinglées par SHA).

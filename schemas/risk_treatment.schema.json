@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supela.org/schemas/aims/risk_treatment.schema.json",
+  "title": "Supela AIMS Risk Treatment Plan",
+  "type": "object",
+  "required": [
+    "document_id",
+    "clause",
+    "title",
+    "version",
+    "status",
+    "updated_at",
+    "method_reference",
+    "normative_disclaimer",
+    "risks"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "minLength": 1 },
+    "clause": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["DRAFT_CANDIDATE_UNRATIFIED"] },
+    "updated_at": { "type": "string", "minLength": 10 },
+    "method_reference": { "type": "string", "minLength": 1 },
+    "normative_disclaimer": { "type": "string", "minLength": 1 },
+    "risks": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "risk_id",
+          "title",
+          "mapped_threat",
+          "inherent_score",
+          "autonomy_factor",
+          "mapped_soa_controls",
+          "mitigation_controls",
+          "residual_risk_level",
+          "residual_score",
+          "owner",
+          "open_organizational_actions"
+        ],
+        "properties": {
+          "risk_id": { "type": "string", "pattern": "^RISK-AI-[0-9]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "mapped_threat": { "type": "string", "minLength": 1 },
+          "inherent_score": { "type": "integer", "minimum": 1, "maximum": 25 },
+          "inherent_score_note": { "type": "string" },
+          "autonomy_factor": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+          "mapped_soa_controls": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "mitigation_controls": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "residual_risk_level": { "type": "string", "minLength": 1 },
+          "residual_score": { "type": ["integer", "string"] },
+          "owner": { "type": "string", "minLength": 1 },
+          "open_organizational_actions": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

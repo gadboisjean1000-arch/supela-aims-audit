@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supela.org/schemas/aims/soa.schema.json",
+  "title": "Supela AIMS Statement of Applicability (ISO/IEC 42001:2023 Clause 6.1.3 / Annex A)",
+  "type": "object",
+  "required": [
+    "document_id",
+    "clause",
+    "title",
+    "version",
+    "status",
+    "updated_at",
+    "target_industry",
+    "normative_disclaimer",
+    "controls"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "minLength": 1 },
+    "clause": { "const": "6.1.3" },
+    "title": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT_CANDIDATE_UNRATIFIED"]
+    },
+    "updated_at": { "type": "string", "minLength": 10 },
+    "target_industry": { "type": "string", "minLength": 1 },
+    "normative_disclaimer": { "type": "string", "minLength": 1 },
+    "controls": {
+      "type": "array",
+      "minItems": 38,
+      "maxItems": 38,
+      "items": {
+        "type": "object",
+        "required": [
+          "control_id",
+          "domain",
+          "title",
+          "applicable",
+          "applicability_decision",
+          "justification",
+          "implementation_reference",
+          "implementation_status"
+        ],
+        "properties": {
+          "control_id": { "type": "string", "pattern": "^A\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?$" },
+          "domain": { "type": "string", "minLength": 1 },
+          "published_name": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "applicable": { "type": ["boolean", "null"] },
+          "applicability_decision": {
+            "type": "string",
+            "enum": ["APPLICABLE_CANDIDAT", "EXCLUE_CANDIDAT", "NON_TRANCHEE", "QUARANTINED"]
+          },
+          "justification": { "type": "string", "minLength": 1 },
+          "implementation_reference": { "type": "string", "minLength": 1 },
+          "implementation_status": {
+            "type": "string",
+            "enum": ["PLANNED", "PARTIAL_CANDIDATE", "DRAFT_A_COMPLETER", "QUARANTINED"]
+          },
+          "quarantine_refs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^quarantine/Q-[0-9]+\\.md$" }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

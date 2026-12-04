@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.6.4-draft — 2026-12-04
+
+Normalisation industrielle CTO et durcissement ISO/IEC 42001:2023 sans perte d'historique ni de quarantaine. Aucune signature humaine nouvelle. Aucune clause passée à `CLOSED` ou `COMPLIANT`. `AUD-7.2` et `AUD-9.2` restent `OPEN` ; `AUD-5.1` et `AUD-9.3` restent `PARTIAL` ; les 18 mesures d'annexe A ajoutées dans `SoA.json` restent `NON_TRANCHEE`.
+
+- **Normalisation `SoA.json` :** ajout uniforme de `applicability_decision` sur les 38 contrôles (`APPLICABLE_CANDIDAT`, `NON_TRANCHEE`, `QUARANTINED`), normalisation de `A.7.2` vers `implementation_status: "QUARANTINED"` avec `quarantine_refs` tout en conservant intacts les pointeurs `quarantine/Q-016.md` et `quarantine/Q-017.md`.
+- **Contrats JSON Schema Draft 2020-12 (`schemas/`) :** 8 schémas couvrant `SoA.json`, `audit_register.jsonl`, `AI_RISK_REGISTER.jsonl`, `RISK_TREATMENT.json`, `MANIFEST_AIMS.sha256.json`, `GOVERNANCE_APPROVAL_RECORD.json`, `COMPETENCE_REGISTER.json` et les rapports TPM 2.0.
+- **Validateur ISO fail-closed :** ajout de `aims_iso_validator.py` et `test_aims_iso_validator.py` (100 % stdlib Python, vérifications SoA, registre, formule de risque, intégrité référentielle, hygiène secrets/LF, export CSV).
+- **Adaptateur ancrage silicium TPM 2.0 :** ajout de `tpm_silicon_anchor.py` et `test_tpm_silicon_anchor.py` (mode strict Principe $Q$ : `probe` ne fabrique jamais `hardware_bound=true` ni `ETABLI` ; `verify` requiert `tpm2_checkquote` exit 0).
+- **Standards CTO & CI :** ajout de `SECURITY.md`, `NOTICE`, `.editorconfig`, `pyproject.toml`, `Makefile`, `verify_all.ps1` et matrice CI Linux + Windows épinglée par SHA.
+- **Jeton RFC 3161 précédent (`v0.6.3-draft`) retiré de l'arbre courant :** commit `1852dab9`, série FreeTSA `184794179`, `genTime` `20261203152334Z`, nonce `3001080952854641400`, `bundle_sha256` `80a90baffb09b7244d9e0f3404e09a79c7ee1dd9838961647a14f57564718a77` (`anchored_at_utc: 2026-12-03T15:23:34Z`). Le jeton courant est celui des fichiers `TIMESTAMP_RFC3161.*` réancrés pour `v0.6.4-draft`.
+
 ## v0.6.3-draft — 2026-12-03
 
 Vérification des affirmations normatives. Aucune signature humaine nouvelle. Aucune clause passée à `CLOSED` ou `COMPLIANT`. `AUD-7.2` et `AUD-9.2` restent `OPEN`. `AUD-5.1` et `AUD-9.3` restent `PARTIAL`.

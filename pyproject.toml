@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supela-aims-audit"
+version = "0.6.4a0"
+description = "Supela AIMS ISO/IEC 42001:2023 Audit Pack (0 USD PMU, Python stdlib, ECDSA P-256, PKI, SQLite WAL, RFC 3161, fail-closed)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Jean-François Gadbois" },
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/gadboisjean1000-arch/supela-aims-audit"
+Repository = "https://github.com/gadboisjean1000-arch/supela-aims-audit"
+ORCID = "https://orcid.org/0009-0001-5361-6795"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.unittest]
+start_dir = "."
+pattern = "test_*.py"
