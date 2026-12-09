@@ -2,7 +2,7 @@
   "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.3-draft",
   "version": "0.6.3-draft",
   "status": "DRAFT_CANDIDATE_UNRATIFIED",
-  "file_count": 104,
+  "file_count": 105,
   "files": {
     ".zenodo.json": "e945c627ed57ce72180a3c97f4c420fc019592e1d6f1436b8aeaa021ebbea262",
     "AIMS_CONTEXT.md": "832cd73b3e0bb498b600fe1e2a9fea6f9d391aa31ccd93fef0c07410a80e1412",
@@ -18,7 +18,7 @@
     "AUDIT_MANDATE_RFP_9_2.md": "5b6499c662314a91e7fda5ef36d38fd1002d5b90642608197c1bd0d1ca5d0c5c",
     "AUTHORITY_MATRIX.json": "a72ec3f861ef6da5bdc14744e596ac7d9741072d021525b7e8f432eccee46e6c",
     "AWARENESS_LOG.jsonl": "b3d4380c99219810ae7e2919a3acaa71acbdafdd0697aadc141e7e8c75ebc3e9",
-    "CHANGELOG.md": "18091c5312397c663f9cbb6254612628c14c84f81a4e18b049efb118b86aa060",
+    "CHANGELOG.md": "ef7365247bbfc3d585b1ad67aff0ffd1e1aec6c644e2e5473a4e782e3b989942",
     "CITATION.cff": "6ca8e15523ea1fba1365a87f47ededcb73865dec1b472f871a743e276596aaae",
     "COMMUNICATION_PLAN.md": "dd870d3c3d63f2fe56de95c27cfe436fa945a73c6418030f9c6d9d3ae1be6da3",
     "COMPETENCE_REGISTER.json": "4d54e5ddcce0d425a6f11858a0f0e05c5379b847646366030a1ddfad5fee1a52",
@@ -30,6 +30,7 @@
     "ISO19011_AUDIT_CHECKLIST.md": "4bffdccd6bb2e52d007047da33eba85b3c9de4bc099d041d45cb736cc81f275f",
     "README.md": "8fbdb0ce1d34f0ee8dee43f9f8bc6e86ae529259abfcbd30d350b059f7e10c23",
     "RISK_TREATMENT.json": "f0d1478dc26cc62b84a60447d3313bdd7d1cd36536330f96cf25395f2f1b4aad",
+    "SECURITY.md": "ec9385ba307d842288c2a2c63708a559bd9bec7950fa4b76a1ddff8b9792b831",
     "SoA.json": "7356419b200493088640b43655091f33e484eee5c9c929e96791e43ec2184003",
     "VERIFICATION_REPORT.md": "0702658f5d8aa0a2253a77395e6f76c8e0a4a7f80ec1971713780ac1b2d2d3d9",
     "audit_integrity_gate.py": "b3812b918e429bcad45722590913ab25aac1d5c6e395e05df1f25c84d8b58205",
@@ -109,5 +110,5 @@
     "test_zenodo_deposit.py": "4e5bd99b47219bad56805183647151e642360a4c78e90b58aa5476ae3aa85dd6",
     "zenodo_deposit.py": "91387d7cd2d79cf0d4ce5ab68fe035e15c872a7272b318c93daa2af992e551cc"
   },
-  "bundle_sha256": "80a90baffb09b7244d9e0f3404e09a79c7ee1dd9838961647a14f57564718a77"
+  "bundle_sha256": "23e6dcf2252b23605d2069449d20693933bf1e21af5be75ce28b6df6826312ce"
 }
