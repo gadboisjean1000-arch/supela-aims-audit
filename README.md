@@ -1,7 +1,7 @@
 # Supela AIMS Audit (`v0.6.3-draft`)
 
 > **Statut :** `DRAFT / CANDIDAT — NON RATIFIÉ PAR LA DIRECTION`  
-> **Discipline :** `0$ PMU` (bibliothèque standard Python 3 uniquement, zéro dépendance tierce, zéro modification des dépôts scellés voisins)  
+> **Discipline :** `0$ PMU` (Python 3 ; dépendance tierce unique `cryptography`, épinglée dans `requirements.txt`, pour ECDSA P-256 ; zéro modification des dépôts scellés voisins). L'ancienne phrase « bibliothèque standard uniquement, zéro dépendance tierce » est dans [quarantine/Q-039.md](quarantine/Q-039.md).  
 > **Avertissement normatif :** Ce dossier rassemble des contrôles techniques exécutables et un corpus documentaire candidat aligné sur ISO/IEC 42001:2023. Il ne constitue pas une certification ni une déclaration de conformité.  
 > **Vérification du 2026-12-03 :** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md). Textes déplacés, non supprimés : [quarantine/README.md](quarantine/README.md). Brouillons à compléter, non approuvés : [complements_42001/README.md](complements_42001/README.md).
 
@@ -22,6 +22,7 @@
 ## 2. Vérification locale reproductible
 
 ```powershell
+python -m pip install --require-hashes -r requirements.txt
 python seal_aims_manifest.py --verify
 python rfc3161_anchor.py verify
 python audit_integrity_gate.py --human-public-chain ..\supela_human_keys\human_pki_public_chain.json

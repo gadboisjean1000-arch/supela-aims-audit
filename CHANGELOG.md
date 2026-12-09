@@ -38,6 +38,20 @@ Le jeton RFC 3161 du 2026-12-03 sort de l'arbre courant parce que le `bundle_sha
 
 Nonce de cet ancrage remplacé : `3001080952854641400`. `anchored_at_utc` : `2026-12-03T15:23:34Z`. Le jeton courant est celui des fichiers `TIMESTAMP_RFC3161.*` après `python rfc3161_anchor.py anchor`. Lors de cet ancrage, `https://freetsa.org/tsr` a répondu HTTP 500. Le script a utilisé son repli, `http://timestamp.digicert.com`. La série, le `genTime` et l'URL sont dans `TIMESTAMP_RFC3161.json`. La vérification locale contrôle l'empreinte et le nonce, pas la chaîne CMS.
 
+### Vague 2, toujours dans `v0.6.3-draft`
+
+`supela_p256.py` signe et vérifie avec `cryptography`. L'arithmétique maison est déplacée vers `quarantine/supela_p256.py` (`git mv`), pas supprimée. Aucune signature humaine nouvelle. Aucune décision de `SoA.json`. Aucune clause passée à `CLOSED` ou `COMPLIANT`.
+
+Le manifeste est régénéré avec `python seal_aims_manifest.py` parce que des fichiers `.py` et `.md` du lot changent. L'identifiant de lot reste `v0.6.3-draft`.
+
+Le jeton RFC 3161 précédent de ce lot sort de l'arbre courant. Il reste dans l'historique git.
+
+| Repère | TSA | Série | genTime | bundle_sha256 |
+|---|---|---|---|---|
+| ancrage du 2026-12-09, remplacé quand la vague 2 entre dans le lot | `http://timestamp.digicert.com` | `20155512636429976566926068142940503787` | `20261209225324Z` | `23e6dcf2252b23605d2069449d20693933bf1e21af5be75ce28b6df6826312ce` |
+
+Nonce de cet ancrage remplacé : `4531603857107725509`. `anchored_at_utc` : `2026-12-09T22:53:24Z`. Le jeton courant est celui des fichiers `TIMESTAMP_RFC3161.*` après le nouvel appel à `python rfc3161_anchor.py anchor`. La vérification locale contrôle l'empreinte et le nonce, pas la chaîne CMS.
+
 ## v0.6.2-draft — 2026-12-03
 
 Correctifs d'intégrité du lot. Aucune signature humaine nouvelle. Aucune clause passée à `CLOSED` ou `COMPLIANT`. `AUD-7.2` et `AUD-9.2` restent `OPEN`. `AUD-5.1` et `AUD-9.3` restent `PARTIAL`.

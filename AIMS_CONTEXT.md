@@ -30,8 +30,8 @@ Dans le périmètre `supela_aims_audit`, Supela opère comme **concepteur et op�
 
 ## 3. Enjeux internes
 
-1. **Architecture `0$ PMU` et bibliothèque standard uniquement :**
-   - Exigence d'exécution locale reproductible sous Python 3 sans dépendance tierce ni accès réseau obligatoire pour les preuves normatives.
+1. **Architecture `0$ PMU` :**
+   - Exigence d'exécution locale reproductible sous Python 3. La seule dépendance tierce du lot est `cryptography`, épinglée dans `requirements.txt`, pour ECDSA P-256. Les preuves normatives locales ne doivent pas exiger un accès réseau. L'ancienne phrase « bibliothèque standard uniquement » est dans [Q-039](quarantine/Q-039.md).
 2. **Séparation stricte des espaces `A / B / C` :**
    - Interdiction de fusion silencieuse entre les dépôts locaux scellés (`supela_cto_kernel`, `supela_paquet`, `supela_windows_boot`, `supela_access_*`), l'espace d'audit isolé (`supela_aims_audit`) et les artefacts externes OneDrive / Cowork (`Espace C`).
 3. **Discipline `BREAK -> BUILD` :**
