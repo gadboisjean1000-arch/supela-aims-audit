@@ -34,7 +34,7 @@ Le présent périmètre délimite l'unité d'audit locale `supela_aims_audit` et
 
 | Composant | Rôle dans le périmètre | Statut technique |
 |---|---|---|
-| `supela_auth_engine.py`, `supela_p256.py`, `supela_pki.py` | Moteur fail-closed `SUPELA-AUTH-01`/`02` avec verrouillage `RLock`, signatures ECDSA NIST P-256 (RFC 6979, low-S), PKI 3 niveaux (`ROOT->RUNTIME->EPHEMERAL`) et CRL anti-rollback | Exécutable (Python 3 stdlib, `0$ PMU`) |
+| `supela_auth_engine.py`, `supela_p256.py`, `supela_pki.py` | Moteur fail-closed `SUPELA-AUTH-01`/`02` avec verrouillage `RLock`, signatures ECDSA NIST P-256 (RFC 6979, low-S) via `cryptography`, PKI 3 niveaux (`ROOT->RUNTIME->EPHEMERAL`) et CRL anti-rollback. L'arithmétique maison est dans [quarantine/supela_p256.py](quarantine/supela_p256.py). | Exécutable (Python 3, paquet `cryptography` épinglé, `0$ PMU`). Ancien libellé : [Q-039](quarantine/Q-039.md). |
 | `test_break_01.py`, `test_break_02.py`, `test_break_03.py`, `test_break_04.py`, `test_break_05_network_integrity.py`, `run_break_02.py` | Suites adversariales `BREAK-01`..`BREAK-05` (non-amplification, rétraction dynamique, ECDSA P-256, PKI/CRL, porte d'intégrité réseau) | Exécutable localement |
 | `break_02_events.jsonl` | Journal d'événements append-only signé ECDSA P-256 généré par `run_break_02.py` | Sortie de run, hors manifeste (clés éphémères) |
 | `supela_sidecar.py`, `audit_integrity_gate.py`, `test_sidecar.py`, `run_sidecar_benchmark.py`, `sidecar_benchmark_report.json` | Sidecar HTTP loopback (`127.0.0.1`), SQLite WAL sérialisé, routes `/proofs/signed`, `/pki/crl`, `/verify-event`, `/audit/integrity` et porte d'intégrité réseau fail-closed | Exécutable ; le rapport de banc est hors manifeste |
@@ -100,7 +100,7 @@ Le périmètre couvre exclusivement le cycle de vie décisionnel modélisé par 
 
 ## 6. Environnements et frontières techniques
 
-- **Environnement d'exécution couvert :** poste Windows local (compatible `Python 3.10+` (observation d'origine : [Q-004](quarantine/Q-004.md), NON_VERIFIABLE)), bibliothèque standard uniquement (`0$ PMU`, aucune dépendance tierce dans les importations ([Q-005](quarantine/Q-005.md), FAUX pour l'absence d'appel réseau)).
+- **Environnement d'exécution couvert :** poste Windows local (compatible `Python 3.10+` (observation d'origine : [Q-004](quarantine/Q-004.md), NON_VERIFIABLE)), Python 3 et le paquet `cryptography` épinglé dans `requirements.txt` (`0$ PMU`). L'ancienne phrase « aucune dépendance tierce » est dans [Q-039](quarantine/Q-039.md). [Q-005](quarantine/Q-005.md) reste FAUX pour l'absence d'appel réseau.
 - **Persistance couverte dans le lot scellé :** fichiers UTF-8 de sources et de registres repris par `MANIFEST_AIMS.sha256.json`, et base SQLite locale en mode `WAL` (`supela_sidecar.py`, non versionnée). `break_02_events.jsonl` et `sidecar_benchmark_report.json` sont des sorties de run non reproductibles : elles restent dans le dépôt pour contrôle d'invariants, hors manifeste.
 - **Frontière réseau :** exposition strictement bornée au loopback local `127.0.0.1` via `supela_sidecar.py` (toute adresse non loopback est refusée en fail-closed) ; la phrase d'origine sur `supela_paquet/` est dans [Q-005](quarantine/Q-005.md).
 

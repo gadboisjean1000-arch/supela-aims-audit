@@ -26,7 +26,7 @@
     "url": {
       "value": "https://github.com/gadboisjean1000-arch/supela-aims-audit"
     },
-    "short-description": "Paquet d'audit ISO/IEC 42001:2023 Supela (0$ PMU, Python stdlib, ECDSA P-256, PKI 3 niveaux, SQLite WAL, ancrage RFC 3161, porte fail-closed). Statut normatif : DRAFT_CANDIDATE_UNRATIFIED (25 PARTIAL, 2 OPEN : AUD-7.2, AUD-9.2 ; 0 COMPLIANT).",
+    "short-description": "Paquet d'audit ISO/IEC 42001:2023 Supela (0$ PMU, Python 3, ECDSA P-256 via cryptography épinglé, PKI 3 niveaux, SQLite WAL, ancrage RFC 3161, porte fail-closed). Ancien libellé stdlib : quarantine/Q-039.md. Statut normatif : DRAFT_CANDIDATE_UNRATIFIED (25 PARTIAL, 2 OPEN : AUD-7.2, AUD-9.2 ; 0 COMPLIANT). Aucune certification.",
     "external-ids": {
       "external-id": [
         {
