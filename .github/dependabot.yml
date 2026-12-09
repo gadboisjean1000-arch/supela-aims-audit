@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Seul écosystème présent : les workflows GitHub Actions.
+  # Pas de manifeste pip, cargo ou npm (code Python limité à la bibliothèque standard).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

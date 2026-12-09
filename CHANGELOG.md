@@ -26,6 +26,18 @@ Les 18 mesures d'annexe A qui manquaient sont ajoutées à `SoA.json` avec la d�
 
 Un ancrage intermédiaire de cette branche (série FreeTSA `184789626`, `genTime` `20261203151359Z`, `bundle_sha256` `ded04c4f094dc447f39e6a5f11c8b940b3bd536d1c87d857a70e0da54fa72bbe`) a été remplacé parce que le contenu scellé a encore changé avant la fusion. Le jeton courant est celui des fichiers `TIMESTAMP_RFC3161.*` après le dernier ancrage. Si `rfc3161_anchor.py verify` échoue après une interruption, relancer `python rfc3161_anchor.py anchor`. L'écriture du jeton publie la requête, la réponse et le reçu ensemble après avoir revérifié que le manifeste n'a pas changé pendant l'appel au TSA.
 
+### Politique de signalement, toujours dans `v0.6.3-draft`
+
+`SECURITY.md` entre dans le lot scellé (suffixe `.md`). Il décrit le signalement privé GitHub, un accusé de réception visé sous 7 jours pour un mainteneur unique, le seul lot suivi, et l'absence de certification. Le manifeste est régénéré avec `python seal_aims_manifest.py`. L'identifiant de lot reste `v0.6.3-draft`. Aucune décision de `SoA.json`, aucun registre de gouvernance et aucune primitive cryptographique ne sont modifiés. Les fichiers `.github/` (suffixe `.yml`) restent hors manifeste.
+
+Le jeton RFC 3161 du 2026-12-03 sort de l'arbre courant parce que le `bundle_sha256` change. Il reste dans l'historique git.
+
+| Repère | Série FreeTSA | genTime | bundle_sha256 |
+|---|---|---|---|
+| ancrage du 2026-12-03, remplacé quand `SECURITY.md` entre dans le lot | `184794179` | `20261203152334Z` | `80a90baffb09b7244d9e0f3404e09a79c7ee1dd9838961647a14f57564718a77` |
+
+Nonce de cet ancrage remplacé : `3001080952854641400`. `anchored_at_utc` : `2026-12-03T15:23:34Z`. Le jeton courant est celui des fichiers `TIMESTAMP_RFC3161.*` après `python rfc3161_anchor.py anchor`. Lors de cet ancrage, `https://freetsa.org/tsr` a répondu HTTP 500. Le script a utilisé son repli, `http://timestamp.digicert.com`. La série, le `genTime` et l'URL sont dans `TIMESTAMP_RFC3161.json`. La vérification locale contrôle l'empreinte et le nonce, pas la chaîne CMS.
+
 ## v0.6.2-draft — 2026-12-03
 
 Correctifs d'intégrité du lot. Aucune signature humaine nouvelle. Aucune clause passée à `CLOSED` ou `COMPLIANT`. `AUD-7.2` et `AUD-9.2` restent `OPEN`. `AUD-5.1` et `AUD-9.3` restent `PARTIAL`.
