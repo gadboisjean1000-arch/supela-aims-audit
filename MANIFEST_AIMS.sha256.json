@@ -2,7 +2,7 @@
   "manifest_id": "SUPELA-AIMS-AUDIT-v0.6.3-draft",
   "version": "0.6.3-draft",
   "status": "DRAFT_CANDIDATE_UNRATIFIED",
-  "file_count": 111,
+  "file_count": 120,
   "files": {
     ".zenodo.json": "5e75be440cf0941124720b08791e41263bfaebeaa0cd6d0dd3996d3b4ce71e8c",
     "AIMS_CONTEXT.md": "dbbf1892e0837aa83ca498451f6d1128519361fe56d57311e0960b3b6869226a",
@@ -52,6 +52,15 @@
     "complements_42001/records/REGISTRE_PREUVES.json": "35cad617346bcd4c490591f19a3b8d407a27caa92f5ca0efb3b0fed32f6d3b57",
     "complements_42001/records/REVUE_DIRECTION_BROUILLON.json": "e5bfedfae1e104c5b1a0c63f1b2468d44d6aeda126b845dcc07a9e6026535868",
     "docs/conformite/MATRICE_VAGUE2.md": "883c160c7a88281ae4184d307292036290f05c490afa54845f9402345a540fd5",
+    "docs/smsi/01_contexte_perimetre.md": "b2bcbb651251b2b100c428244eb179327dca2df6e01ef8d4fad8aed49ee41712",
+    "docs/smsi/02_politique_securite.md": "650c5adb89f548ab95028f5d74f99a4e7b7a2ca58829c5d7f664f7f1c92b1d0a",
+    "docs/smsi/03_appreciation_risques.md": "024528514a3126c20a053f745280520caaca13c1ad6a9dab49fe7b0b95ae500e",
+    "docs/smsi/04_traitement_risques.md": "1b058ce1176f44c2267bb62904f0feca49f02a77d51408e3004a2bd3cba08030",
+    "docs/smsi/05_declaration_applicabilite.md": "b26ec7df659ea868924ae73247ae358fb9ef824e9208222dd0eeb8aaff008191",
+    "docs/smsi/06_objectifs_mesure.md": "63764b1522127504e289fce6e42b9acfbc6083db26d4e19c48318d6e09d75d98",
+    "docs/smsi/07_audit_interne_revue_direction.md": "b26fc526a0c434e480dc2924a7710f8ad563d9d47da4fd3a5f7db7c6194ee825",
+    "docs/smsi/08_amelioration_nonconformites.md": "4df23cf0de69a469c9a7122ca3d2e8e35a7099e779ad15ae40c0c28dd2c3c2fd",
+    "docs/smsi/README.md": "666938dda7d9e3a33feba3392c7774ee233f94afb7065d46fe675b93a040a3d2",
     "generate_audit_register.py": "4e9e9ee12aa0d7a36166d3b5e04010c23f68c8d75233186089ddf07881688ec8",
     "orcid_work_v3.json": "b99bba352700a0412c38cadcd1e9d3ddfe8a7fac1d7b9dfeb682441951818bb0",
     "quarantine/Q-001.md": "6bd78aaf92509f7d2db18e515cc9944e5ba194ca7edb10891503083e3d732214",
@@ -116,5 +125,5 @@
     "test_zenodo_deposit.py": "4e5bd99b47219bad56805183647151e642360a4c78e90b58aa5476ae3aa85dd6",
     "zenodo_deposit.py": "91387d7cd2d79cf0d4ce5ab68fe035e15c872a7272b318c93daa2af992e551cc"
   },
-  "bundle_sha256": "1d5b402c8042c6c13504802ac4e5af9d003f47fc48286a981b22211aed549994"
+  "bundle_sha256": "7ad2770a981d9ce3491dff530935c93e1416f5428b2da4dee6c0d234e5975db3"
 }
