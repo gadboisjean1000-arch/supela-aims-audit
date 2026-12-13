@@ -1,2 +1,5 @@
 cryptography==51.0.1
 typing-extensions==4.16.0
+# pycparser 3.12 requires Python >= 3.11. 3.10 keeps 3.11; 3.11+ keeps 3.12.
+pycparser==3.11 ; python_version < "3.11"
+pycparser==3.12 ; python_version >= "3.11"
