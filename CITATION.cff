@@ -14,10 +14,11 @@ repository-code: "https://github.com/gadboisjean1000-arch/supela-aims-audit"
 url: "https://github.com/gadboisjean1000-arch/supela-aims-audit"
 abstract: >-
   Isolated ISO/IEC 42001:2023 AI Management System (AIMS) audit and fail-closed
-  governance package built in 100% Python 3 stdlib (0 USD PMU). Implements
+  governance package built in Python 3 (0 USD PMU) with one pinned third-party
+  package, cryptography, for ECDSA. Implements
   SUPELA-AUTH-01 (non-amplification of authority) and SUPELA-AUTH-02 (dependency
-  cone recalculation and retraction to SUSPENDUE without history erasure), pure-stdlib
-  ECDSA NIST P-256 (RFC 6979 / BIP-62 low-S), 3-tier PKI with anti-rollback CRL and
+  cone recalculation and retraction to SUSPENDUE without history erasure),
+  ECDSA NIST P-256 (RFC 6979 / BIP-62 low-S) via cryptography, 3-tier PKI with anti-rollback CRL and
   strict AI role exclusion on human ratification, loopback SQLite WAL sidecar,
   RFC 3161 timestamping anchor, fail-closed network integrity gate, and adversarial
   verification suites (BREAK-01..05). Normative status remains

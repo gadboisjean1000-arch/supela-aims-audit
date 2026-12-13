@@ -10,7 +10,7 @@
     {
       "resource_id": "RES-TECH-01",
       "name": "Runtime Python 3 stdlib (compatible 3.10+ ; observation 3.15.2 en quarantine/Q-031.md, NON_VERIFIABLE)",
-      "cost_model": "0$ PMU (zéro paquet tiers, zéro licence payante)",
+      "cost_model": "0$ PMU (paquet tiers unique cryptography, épinglé, zéro licence payante ; ancien libellé dans quarantine/Q-039.md)",
       "status": "AVAILABLE_LOCAL"
     },
     {
@@ -22,7 +22,7 @@
     {
       "resource_id": "RES-TECH-03",
       "name": "Module cryptographique ECDSA NIST P-256 & PKI 3 niveaux (supela_p256.py, supela_pki.py)",
-      "cost_model": "0$ PMU (implémentation stdlib pure)",
+      "cost_model": "0$ PMU (ECDSA via cryptography ; arithmétique maison dans quarantine/supela_p256.py ; ancien libellé dans quarantine/Q-039.md)",
       "status": "AVAILABLE_LOCAL"
     },
     {

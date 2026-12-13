@@ -1,0 +1,47 @@
+name: backup
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Copie hebdomadaire. Le premier passage réel de ce cron n'est pas encore une preuve.
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Bundle, checksum, and restore test
+        run: |
+          set -euo pipefail
+          git bundle create repo.bundle --all
+          sha256sum repo.bundle > repo.bundle.sha256
+          sha256sum -c repo.bundle.sha256
+          git bundle verify repo.bundle
+          git clone repo.bundle restore-from-bundle
+          origin_head="$(git rev-parse HEAD)"
+          restored_head="$(git -C restore-from-bundle rev-parse HEAD)"
+          echo "origin_head=${origin_head}"
+          echo "restored_head=${restored_head}"
+          echo "github_sha=${GITHUB_SHA}"
+          test "${origin_head}" = "${restored_head}"
+          test "${restored_head}" = "${GITHUB_SHA}"
+
+      - name: Upload bundle and checksum
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v7.0.2
+        with:
+          name: git-bundle
+          path: |
+            repo.bundle
+            repo.bundle.sha256
+          retention-days: 90
+          if-no-files-found: error

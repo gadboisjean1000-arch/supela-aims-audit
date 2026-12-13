@@ -56,3 +56,4 @@ Une correction d'édition laisse l'ancien libellé dans une fiche. Le texte cour
 | Q-036 | FAUX | Checklist et README | Titre qui présentait la liste comme faite selon ISO 19011:2026. |
 | Q-037 | DEMONTRE | rfc3161_anchor.py | User-Agent figé sur 0.6.2-draft. |
 | Q-038 | NON_VERIFIABLE | RISK_TREATMENT.json | Scores résiduels sans calcul. |
+| Q-039 | FAUX | README, périmètre, ressources, citations | Phrases « stdlib uniquement / zéro dépendance tierce » devenues fausses quand ECDSA passe par `cryptography`. L'arithmétique maison est déplacée dans `quarantine/supela_p256.py`, pas supprimée. |

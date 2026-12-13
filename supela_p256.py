@@ -1,20 +1,41 @@
-"""Cryptographie ECDSA NIST P-256 (secp256r1) en stdlib Python pure — RFC 6979 & BIP-62 low-S.
+"""ECDSA NIST P-256 via la bibliothèque `cryptography` — RFC 6979 et BIP-62 low-S.
 
-Conforme à la discipline épistémique Supela :
-- Une signature valide prouve uniquement l'intégrité du payload et la possession de la clé signataire.
-- Elle ne valide jamais la vérité factuelle (V=1) ni l'autorité d'une conclusion.
+L'arithmétique de courbe écrite pour ce dépôt est conservée intacte dans
+`quarantine/supela_p256.py`. Elle n'est plus le chemin de signature.
+
+Une signature valide prouve uniquement l'intégrité du payload et la possession
+de la clé signataire. Elle ne valide jamais la vérité factuelle ni l'autorité
+d'une conclusion. Ce module ne constitue pas une certification, ni un module
+cryptographique validé FIPS.
+
+`cryptography` >= 42 peut signer de façon déterministe
+(`ec.ECDSA(..., deterministic_signing=True)`) lorsque l'OpenSSL embarqué par
+la roue est 3.2 ou plus récent. Au premier usage, un vecteur publié RFC 6979
+A.2.5 est recalculé. S'il correspond, ce chemin est retenu, puis `s` est
+réduit à sa forme low-S comme auparavant. Sinon, seul le calcul du nonce `k`
+reprend `_rfc6979_generate_k` du fichier en quarantaine ; la multiplication
+du point reste dans `cryptography`. Le motif est alors dans
+`cryptography_runtime()`.
 """
 from __future__ import annotations
 
 import base64
 from dataclasses import dataclass
 import hashlib
-import hmac
+import importlib.util
 import json
 import secrets
-from typing import Any, Optional, Tuple
+import sys
+from typing import Any, Callable, Optional, Tuple
 
-# Paramètres de la courbe NIST P-256 / secp256r1
+from cryptography.hazmat.backends.openssl import backend as _openssl_backend
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec, utils
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature, encode_dss_signature
+import cryptography
+
+# Paramètres publics NIST P-256 / secp256r1 (FIPS 186-4 D.1.2.3). Ce ne sont pas
+# l'arithmétique de courbe : les opérations passent par `cryptography`.
 P256_P = 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF
 P256_A = P256_P - 3
 P256_B = 0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B
@@ -24,6 +45,13 @@ P256_GX = 0x6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296
 P256_GY = 0x4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5
 
 _SPKI_P256_PREFIX = bytes.fromhex("3059301306072a8648ce3d020106082a8648ce3d030107034200")
+
+# RFC 6979 A.2.5 — ECDSA, NIST P-256, SHA-256, message « sample ».
+_RFC6979_D = 0xC9AFA9D845BA75166B5C215767B1D6934E50C3DB36E89B127B8A622B120F6721
+_RFC6979_R = 0xEFD48B2AACB6A8FD1140DD9CD45E81D69D2C877B56AAF991C34D0EA84EAF3716
+
+_BACKEND: Optional[str] = None
+_QUARANTINE_K: Optional[Callable[[int, bytes], int]] = None
 
 
 class CryptographicIntegrityError(PermissionError):
@@ -41,77 +69,32 @@ def canonical_json(obj: Any) -> str:
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
 
 
+def cryptography_runtime() -> dict[str, str]:
+    """Décrit le chemin de signature réellement retenu dans cet interpréteur."""
+    _ensure_backend()
+    assert _BACKEND is not None
+    return {
+        "library": "cryptography",
+        "library_version": cryptography.__version__,
+        "openssl": _openssl_backend.openssl_version_text(),
+        "signing_backend": _BACKEND,
+        "nonce_fallback": "quarantine/supela_p256.py:_rfc6979_generate_k",
+    }
+
+
 def is_on_curve(x: int, y: int) -> bool:
     """Retourne True si le point affine (x, y) appartient à NIST P-256."""
+    if isinstance(x, bool) or isinstance(y, bool):
+        return False
+    if not isinstance(x, int) or not isinstance(y, int):
+        return False
     if not (0 <= x < P256_P and 0 <= y < P256_P):
         return False
-    return (y * y - (x * x * x + P256_A * x + P256_B)) % P256_P == 0
-
-
-def _j_double(pt: Tuple[int, int, int]) -> Tuple[int, int, int]:
-    x1, y1, z1 = pt
-    if z1 == 0 or y1 == 0:
-        return (0, 1, 0)
-    z1_sq = (z1 * z1) % P256_P
-    y1_sq = (y1 * y1) % P256_P
-    s = (4 * x1 * y1_sq) % P256_P
-    m = (3 * (x1 - z1_sq) * (x1 + z1_sq)) % P256_P
-    x3 = (m * m - 2 * s) % P256_P
-    y3 = (m * (s - x3) - 8 * y1_sq * y1_sq) % P256_P
-    z3 = (2 * y1 * z1) % P256_P
-    return (x3, y3, z3)
-
-
-def _j_add(p1: Tuple[int, int, int], p2: Tuple[int, int, int]) -> Tuple[int, int, int]:
-    x1, y1, z1 = p1
-    x2, y2, z2 = p2
-    if z1 == 0:
-        return p2
-    if z2 == 0:
-        return p1
-    z1_sq = (z1 * z1) % P256_P
-    z2_sq = (z2 * z2) % P256_P
-    u1 = (x1 * z2_sq) % P256_P
-    u2 = (x2 * z1_sq) % P256_P
-    s1 = (y1 * z2 * z2_sq) % P256_P
-    s2 = (y2 * z1 * z1_sq) % P256_P
-    if u1 == u2:
-        if s1 != s2:
-            return (0, 1, 0)
-        return _j_double(p1)
-    h = (u2 - u1) % P256_P
-    r = (s2 - s1) % P256_P
-    h_sq = (h * h) % P256_P
-    h_cu = (h * h_sq) % P256_P
-    v = (u1 * h_sq) % P256_P
-    x3 = (r * r - h_cu - 2 * v) % P256_P
-    y3 = (r * (v - x3) - s1 * h_cu) % P256_P
-    z3 = (h * z1 * z2) % P256_P
-    return (x3, y3, z3)
-
-
-def _j_to_affine(pt: Tuple[int, int, int]) -> Optional[Tuple[int, int]]:
-    x, y, z = pt
-    if z == 0:
-        return None
-    z_inv = pow(z, -1, P256_P)
-    z_inv2 = (z_inv * z_inv) % P256_P
-    z_inv3 = (z_inv2 * z_inv) % P256_P
-    return ((x * z_inv2) % P256_P, (y * z_inv3) % P256_P)
-
-
-def _scalar_mul(k: int, affine_pt: Tuple[int, int]) -> Optional[Tuple[int, int]]:
-    k = k % P256_N
-    if k == 0:
-        return None
-    acc = (0, 1, 0)
-    addend = (affine_pt[0], affine_pt[1], 1)
-    while k:
-        if k & 1:
-            acc = _j_add(acc, addend)
-        addend = _j_double(addend)
-        k >>= 1
-    return _j_to_affine(acc)
+    try:
+        ec.EllipticCurvePublicNumbers(x, y, ec.SECP256R1()).public_key()
+    except Exception:
+        return False
+    return True
 
 
 def parse_public_key_sec1_hex(pub_sec1_hex: str) -> Tuple[int, int]:
@@ -161,10 +144,11 @@ def keypair_from_private_int(private_int: int) -> P256KeyPair:
     """Dérive une paire P-256 à partir d'un scalaire privé 1 <= d < N."""
     if not isinstance(private_int, int) or isinstance(private_int, bool) or not (1 <= private_int < P256_N):
         raise ValueError("Le scalaire privé P-256 doit satisfaire 1 <= d < N.")
-    pt = _scalar_mul(private_int, (P256_GX, P256_GY))
-    if pt is None or not is_on_curve(pt[0], pt[1]):
+    key = ec.derive_private_key(private_int, ec.SECP256R1())
+    numbers = key.public_key().public_numbers()
+    if not is_on_curve(numbers.x, numbers.y):
         raise ValueError("Point public dérivé invalide.")
-    return P256KeyPair(private_int=private_int, public_x=pt[0], public_y=pt[1])
+    return P256KeyPair(private_int=private_int, public_x=numbers.x, public_y=numbers.y)
 
 
 def generate_p256_keypair() -> P256KeyPair:
@@ -173,49 +157,93 @@ def generate_p256_keypair() -> P256KeyPair:
     return keypair_from_private_int(d)
 
 
-def _rfc6979_generate_k(private_int: int, digest_32b: bytes) -> int:
-    if len(digest_32b) != 32:
-        raise ValueError("RFC 6979 exige un condensat SHA-256 de 32 octets.")
-    q_bytes = private_int.to_bytes(32, "big")
-    h1_int = int.from_bytes(digest_32b, "big") % P256_N
-    h1_bytes = h1_int.to_bytes(32, "big")
+def _low_s(s: int) -> int:
+    if s > P256_HALF_N:
+        return P256_N - s
+    return s
 
-    v = b"\x01" * 32
-    k = b"\x00" * 32
-    k = hmac.new(k, v + b"\x00" + q_bytes + h1_bytes, hashlib.sha256).digest()
-    v = hmac.new(k, v, hashlib.sha256).digest()
-    k = hmac.new(k, v + b"\x01" + q_bytes + h1_bytes, hashlib.sha256).digest()
-    v = hmac.new(k, v, hashlib.sha256).digest()
 
-    while True:
-        v = hmac.new(k, v, hashlib.sha256).digest()
-        candidate = int.from_bytes(v, "big")
-        if 1 <= candidate < P256_N:
-            return candidate
-        k = hmac.new(k, v + b"\x00", hashlib.sha256).digest()
-        v = hmac.new(k, v, hashlib.sha256).digest()
+def _validate_digest(digest_32b: bytes) -> bytes:
+    if not isinstance(digest_32b, (bytes, bytearray)) or len(digest_32b) != 32:
+        raise ValueError("ECDSA P-256 exige un condensat de 32 octets.")
+    return bytes(digest_32b)
+
+
+def _deterministic_algorithm() -> ec.ECDSA:
+    return ec.ECDSA(utils.Prehashed(hashes.SHA256()), deterministic_signing=True)
+
+
+def _ensure_backend() -> None:
+    global _BACKEND
+    if _BACKEND is not None:
+        return
+    digest = hashlib.sha256(b"sample").digest()
+    try:
+        key = ec.derive_private_key(_RFC6979_D, ec.SECP256R1())
+        der = key.sign(digest, _deterministic_algorithm())
+        r, s = decode_dss_signature(der)
+        if r == _RFC6979_R and 1 <= s < P256_N:
+            _BACKEND = "cryptography-deterministic"
+            return
+    except Exception:
+        pass
+    _BACKEND = "rfc6979-nonce"
+
+
+def _quarantine_k(private_int: int, digest_32b: bytes) -> int:
+    global _QUARANTINE_K
+    if _QUARANTINE_K is None:
+        from pathlib import Path
+
+        path = Path(__file__).resolve().parent / "quarantine" / "supela_p256.py"
+        spec = importlib.util.spec_from_file_location("supela_p256_stdlib_quarantine", path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError("NONCE_RFC6979_INDISPONIBLE")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+        _QUARANTINE_K = module._rfc6979_generate_k
+    return _QUARANTINE_K(private_int, digest_32b)
+
+
+def _rs_from_k(private_int: int, digest: bytes, k: int) -> Tuple[int, int]:
+    """ECDSA (r, s) pour un nonce déjà choisi. Le point kG vient de `cryptography`."""
+    z = int.from_bytes(digest, "big") % P256_N
+    point = ec.derive_private_key(k, ec.SECP256R1()).public_key().public_numbers()
+    r = point.x % P256_N
+    if r == 0:
+        raise ValueError("Signature ECDSA invalide (r == 0).")
+    s = (pow(k, -1, P256_N) * (z + r * private_int)) % P256_N
+    if s == 0:
+        raise ValueError("Signature ECDSA invalide (s == 0).")
+    return r, s
+
+
+def _sign_digest_with_rfc6979_nonce(keypair: P256KeyPair, digest_32b: bytes) -> str:
+    """Chemin de repli : nonce RFC 6979 de la quarantaine, courbe via `cryptography`."""
+    digest = _validate_digest(digest_32b)
+    r, s = _rs_from_k(keypair.private_int, digest, _quarantine_k(keypair.private_int, digest))
+    return _encode_low_s(r, s)
+
+
+def _encode_low_s(r: int, s: int) -> str:
+    s = _low_s(s)
+    if r == 0 or s == 0:
+        raise ValueError("Signature ECDSA invalide (r == 0 ou s == 0).")
+    raw_sig = r.to_bytes(32, "big") + s.to_bytes(32, "big")
+    return base64.b64encode(raw_sig).decode("ascii")
 
 
 def sign_digest(keypair: P256KeyPair, digest_32b: bytes) -> str:
     """Signe un condensat de 32 octets avec ECDSA P-256 (RFC 6979, low-S) -> base64(r||s)."""
-    if not isinstance(digest_32b, (bytes, bytearray)) or len(digest_32b) != 32:
-        raise ValueError("ECDSA P-256 exige un condensat de 32 octets.")
-    digest = bytes(digest_32b)
-    z = int.from_bytes(digest, "big") % P256_N
-    k = _rfc6979_generate_k(keypair.private_int, digest)
-    pt = _scalar_mul(k, (P256_GX, P256_GY))
-    if pt is None:
-        raise ValueError("Point à l'infini lors de la signature ECDSA.")
-    r = pt[0] % P256_N
-    if r == 0:
-        raise ValueError("Signature ECDSA invalide (r == 0).")
-    s = (pow(k, -1, P256_N) * (z + r * keypair.private_int)) % P256_N
-    if s == 0:
-        raise ValueError("Signature ECDSA invalide (s == 0).")
-    if s > P256_HALF_N:
-        s = P256_N - s
-    raw_sig = r.to_bytes(32, "big") + s.to_bytes(32, "big")
-    return base64.b64encode(raw_sig).decode("ascii")
+    digest = _validate_digest(digest_32b)
+    _ensure_backend()
+    if _BACKEND == "cryptography-deterministic":
+        key = ec.derive_private_key(keypair.private_int, ec.SECP256R1())
+        der = key.sign(digest, _deterministic_algorithm())
+        r, s = decode_dss_signature(der)
+        return _encode_low_s(r, s)
+    return _sign_digest_with_rfc6979_nonce(keypair, digest)
 
 
 def verify_digest(pub_sec1_hex: str, digest_32b: bytes, sig_b64: str) -> bool:
@@ -233,23 +261,13 @@ def verify_digest(pub_sec1_hex: str, digest_32b: bytes, sig_b64: str) -> bool:
         s = int.from_bytes(raw[32:], "big")
         if not (1 <= r < P256_N and 1 <= s <= P256_HALF_N):
             return False
-        z = int.from_bytes(bytes(digest_32b), "big") % P256_N
-        w = pow(s, -1, P256_N)
-        u1 = (z * w) % P256_N
-        u2 = (r * w) % P256_N
-        p1 = _scalar_mul(u1, (P256_GX, P256_GY))
-        p2 = _scalar_mul(u2, (qx, qy))
-        if p1 is None and p2 is None:
-            return False
-        if p1 is None:
-            res = p2
-        elif p2 is None:
-            res = p1
-        else:
-            res = _j_to_affine(_j_add((p1[0], p1[1], 1), (p2[0], p2[1], 1)))
-        if res is None:
-            return False
-        return (res[0] % P256_N) == r
+        public_key = ec.EllipticCurvePublicNumbers(qx, qy, ec.SECP256R1()).public_key()
+        public_key.verify(
+            encode_dss_signature(r, s),
+            bytes(digest_32b),
+            ec.ECDSA(utils.Prehashed(hashes.SHA256())),
+        )
+        return True
     except Exception:
         return False
 
